@@ -1,0 +1,1152 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model RequestTicketModel
+@{
+    ViewBag.Title = "Display Request";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    label.switch {
+        margin-bottom: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 15px;
+            width: 15px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider,
+    input[type="checkbox"]:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:focus + input[type="hidden"] + .slider,
+    input[type="checkbox"]:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider:before,
+    input[type="checkbox"]:checked + .slider:before {
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+
+
+    .bold-text {
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    input[type='file'] {
+        color: rgba(0, 0, 0, 0)
+    }
+
+    .reminder-color {
+        background: #ffd800;
+    }
+
+    .escalation-color {
+        background: #ffd800;
+    }
+
+    .blink {
+        animation: blink 2s steps(5, start) infinite;
+        -webkit-animation: blink 1s steps(5, start) infinite;
+    }
+
+    @@keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    @@-webkit-keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    .ui-dialog .ui-dialog-titlebar {
+        background: #0884b8;
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        color: #fff !important;
+    }
+
+    .ui-dialog .ui-dialog-buttonpane button {
+        background: #0884b8;
+        color: #fff !important;
+        border: #fff !important;
+    }
+
+    .ui-widget.ui-widget-content {
+        border: 1px solid #0884b8;
+    }
+
+    .multiselect-container {
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+        .multiselect-container .multiselect-option.dropdown-item,
+        .multiselect-container .multiselect-group.dropdown-item,
+        .multiselect-container .multiselect-all.dropdown-item,
+        .multiselect-container .multiselect-option.dropdown-toggle,
+        .multiselect-container .multiselect-group.dropdown-toggle,
+        .multiselect-container .multiselect-all.dropdown-toggle {
+            cursor: pointer;
+            border: 1px solid #d4d4d4 !important;
+            background: #ffffff !important;
+            padding: 5px 5px;
+            border: 1px solid #d4d4d4;
+            text-align: left;
+            border-radius: 3px;
+        }
+</style>
+
+<div class="mb-5">
+    <!-- Create Form Card Start -->
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Request Form</span>
+
+                    @*<div style="margin-top:-5px;">
+                            <span id="showDialog" class="btn btn-sm bg-white border border-white font-weight-bold" style="color: #03709d;">
+                                <i class="fa fa-info-circle"></i> Notifications
+                            </span>
+                            @if (Model.CallType == EnumCls.CallType.L2 || Model.CallType == EnumCls.CallType.L3)
+                            {
+                                <span id="showDialogApprovers" class="btn btn-sm bg-white border border-white font-weight-bold" style="color: #03709d;">
+                                    <i class="fa fa-user-circle-o"></i> Approvers
+                                </span>
+                            }
+                        </div>*@
+
+                    <div style="margin-top:-7px;">
+                        @if (Model.TiketId > 0)
+                        {
+                            @*<span id="showDialog" class="btn btn-sm bg-white border border-white font-weight-bold" style="color: #03709d;">*@
+                            <a id="showDialog" class="card-header-icon" title="Notifications">
+                                @*<i class="fa fa-info-circle"></i> Notifications*@
+                                <img height="25" src="~/Content/images/notification.png" alt="Notifications" />
+                            </a>
+
+                            if (Model.CallType == EnumCls.CallType.L2 || Model.CallType == EnumCls.CallType.L3)
+                            {
+                                @*<span id="showDialogApprovers" class="btn btn-sm bg-white border border-white font-weight-bold" style="color: #03709d;">*@
+                                <a id="showDialogApprovers" class="card-header-icon" title="Approvers">
+                                    @*<i class="fa fa-user-circle-o"></i> Approvers*@
+                                    <img height="28" src="~/Content/images/active-user.png" alt="Approvers" />
+                                </a>
+                            }
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("CreateTicket", "Home", new { sts = 1 }, FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                string display;
+                <div class="row">
+                    @if (Model.TiketId > 0)
+                    {
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <i class="fa fa-phone"></i> @Html.Label(" Ticket No: ") <label class="MandatoryAsterick">&nbsp;*</label>
+                                <br />
+                                @if ((Model.Status == (int)EnumCls.RequestStatus.Open || Model.Status == (int)EnumCls.RequestStatus.InProgress) && (Model.Escalation2 != null && Model.Escalation2 != ""))
+                                {
+                                    if (Convert.ToDateTime(Model.Escalation2) < DateTime.Now)
+                                    {
+                                        <label class="bold-text" style="margin-left:20px;font-size:16px;color:red;">@Model.TiketId</label>
+                                        <span style="color: red; font-size: 16px;"><i class="fa fa-exclamation-triangle blink"></i></span>
+                                    }
+                                    else if (Convert.ToDateTime(Model.Escalation1) < DateTime.Now)
+                                    {
+                                        <label class="bold-text" style="margin-left:20px;font-size:16px;color:red;">@Model.TiketId</label>
+                                        <span style="color: red; font-size: 16px;"><i class="fa fa-exclamation-triangle blink"></i></span>
+                                    }
+                                    else if (Convert.ToDateTime(Model.Reminder2) < DateTime.Now)
+                                    {
+                                        <label class="bold-text" style="margin-left:20px;font-size:16px;color:orange;">@Model.TiketId</label>
+                                        <span style="color: orange; font-size: 16px;"> <i class="fa fa-exclamation-circle blink"></i></span>
+
+                                    }
+                                    else
+                                    {
+                                        <label class="bold-text" style="margin-left: 20px; font-size: 16px; color: teal;">@Model.TiketId</label>
+                                    }
+                                }
+                                else
+                                {
+                                    <label class="bold-text" style="margin-left: 20px; font-size: 16px;">@Model.TiketId</label>
+                                }
+
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label("Requestor") <label class="MandatoryAsterick">*</label>
+                            @Html.TextBoxFor(m => m.RequesterName, string.Empty, new { @class = "form-control", @readonly = "true" })
+                            @Html.HiddenFor(m => m.RequesterDomainId)
+                            @Html.HiddenFor(m => m.TiketId)
+                        </div>
+                    </div>
+
+                    @Html.Hidden("CurrentUser", _userInfo.DomainID)
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-phone"></i> @Html.Label(" Requestor Contact No: ") <label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.RequesterContact, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-window-restore"></i> @Html.Label(" Request Type: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @if (ViewBag.RequestTypelist == null)
+                            {
+                                @Html.DropDownListFor(m => m.RequestType, new SelectList(string.Empty), new { @class = "form-control" })
+                            }
+                            else
+                            {
+                                @Html.DropDownListFor(m => m.RequestType, new SelectList(ViewBag.RequestTypelist), new { @class = "form-control", onchange = "RequestTypehanged()" })
+                            }
+                            @Html.HiddenFor(m => m.RequesterDomainId)
+                            @Html.HiddenFor(m => m.RequesterEmail)
+                            @Html.HiddenFor(m => m.FileNameToUpload)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="categoryDiv">
+                        <div class="form-group">
+                            <i class="fa fa-group"></i> @Html.Label(" Category:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.Category, new SelectList(new List<string>()), new { @class = "form-control", onchange = "Categorychanged()" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="drpassembly">
+                        <div class="form-group">
+                            <i class="fa  fa-cog"></i> @Html.Label(" Assembly: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.AssemblyMain, new SelectList(new List<string>()), new { @class = "form-control", onchange = "Assemblychanged()" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="drpsubassembly">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label("  Sub Assembly:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.SubAssembly, new SelectList(new List<string>()), new { @class = "form-control", onchange = "SubAssemblychanged()" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="SingleSubAssemblyDiv">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label(" Select Sub Assembly:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.SingleSubAssembly, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3" id="drpWtgModelL5" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-podcast "></i> @Html.Label(" Select WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.WTGModelL5, new SelectList(new List<string>()), new { @class = "form-control", onchange = "HubHeightChanged()" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3" id="MultipleWTGModelDiv" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-podcast"></i> @Html.Label("Other Affected WTG Model: ")
+                            <label class="MandatoryAsterick">&nbsp;*</label>
+
+                            @Html.DropDownListFor(m => m.OtherAffectedWTGModel,
+                                new SelectList(new List<string>()),
+                                new { @class = "form-control chosen-select", multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="drpHubHeight" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-podcast "></i> @Html.Label("Hub Height")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.HubHeight, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGCertificatechanged();  FlexFivemodelchanged();" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="Wtgcertification" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-certificate"></i> @Html.Label(" WTG Certification  :  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.WTGCertificate, new SelectList(new List<string>()), new { @class = "form-control", onchange = "LoadConditionchanged()" })
+                        </div>
+                    </div>
+                    <div class="col-sm-3" id="FlexwindandsiteModel" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label(" Flex 5 W&S Model :  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.Flex5Model, new SelectList(new List<string>()), new { @class = "form-control", onchange = "FlexModelchanged()" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="LaodCondition" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-spinner"></i> @Html.Label("Load Condition:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.LoadCondition, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGLifeTimechanged();  WTGModelchangedL5();" })
+
+                        </div>
+                    </div>
+                    <div class="col-sm-3" id="wtglifetimeid">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label("WTG Life time:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.WTGLifetime, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                        </div>
+                    </div>
+
+
+
+                    <div id="divCustomername" class="col-sm-3" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label("Customer Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.CustomerName, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div id="divsitename" class="col-sm-3" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-pencil"></i> @Html.Label("Site Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SiteName, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div id="divsiteno" class="col-sm-3" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-pencil"></i> @Html.Label("Site No: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SiteNo, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div id="divsitelocation" class="col-sm-3" style="display:none;">
+                        <div class="form-group">
+                            <i class="fa fa-map-marker"></i> @Html.Label("Site Location: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SiteLocation, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" id="drpWtgModel">
+                        <div class="form-group">
+                            <i class="fa fa-podcast "></i> @Html.Label("  WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.WTGModel, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGModelchanged()" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3" id="SingleWTGModelDiv">
+                        <div class="form-group">
+                            <i class="fa fa-user"></i> @Html.Label(" Select WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.DropDownListFor(m => m.SingleWTGModel, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+
+                            @if (Model.TiketId > 0)
+                            {
+                                if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <i class="fa fa-user-circle-o "></i> @Html.Label(" SME : ")<label class="MandatoryAsterick">*</label>
+                                }
+                                else if (Model.CallType == EnumCls.CallType.L2)
+                                {
+                                    if (Model.ApproverLevel <= 4)
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver " + (Model.ApproverLevel + 1) + " : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" SME: ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                }
+                                else if (Model.CallType == EnumCls.CallType.L3)
+                                {
+                                    if (Model.ApproverLevel <= 6)
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver " + (Model.ApproverLevel + 1) + " : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" SME: ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                }
+                                else if (Model.CallType == EnumCls.CallType.L4)
+                                {
+                                    if (Model.ApproverLevel < 4)
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver " + (Model.ApproverLevel + 1) + " : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" DPE: ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                }
+                                else if (Model.CallType == EnumCls.CallType.L5)
+                                {
+                                    if (Model.ApproverLevel == 0) // Specifically for the first approver, starting at 0
+                                    {
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver 1 : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else if (Model.ApproverLevel >= 1 && Model.ApproverLevel <= 3) // For approvers 2 to 4
+                                    {
+                                        // Directly use ApproverLevel for these, assuming they are correctly sequenced from 1 to 3
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver " + (Model.ApproverLevel) + " : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else if (Model.ApproverLevel == 4) // Specifically for Approver 4
+                                    {
+                                        // This will correctly label the fourth approver
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver 4 : ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                    else
+                                    {
+                                        // Handle cases beyond Approver 4, if any
+                                        <i class="fa fa-user-circle-o "></i> @Html.Label(" Approver 4: ")<label class="MandatoryAsterick">*</label>
+                                    }
+                                }
+
+                            }
+                            else
+                            {
+                                <i class="fa fa-user-circle-o "></i> @Html.Label(" SME/Approver: ") <label class="MandatoryAsterick">*</label>
+                            }
+
+
+                            @Html.TextBoxFor(m => m.Assignee, string.Empty, new { @class = "form-control", @readonly = "true" })
+                            @Html.HiddenFor(m => m.AssigneeId)
+                            @Html.HiddenFor(m => m.AssigneeDomainId)
+                            @Html.HiddenFor(m => m.AssigneeEmail)
+                            @Html.HiddenFor(m => m.CallType)
+                            @Html.HiddenFor(m => m.ApproverLevel)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                            @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "MenuId", "MenuName"), new { @class = "form-control", @disabled = "disabled" })
+
+                        </div>
+                    </div>
+
+                    @if (Model.Status > 0)
+                    {
+                        <div class="col-sm-3" id="TypeDiv" style="display:none;">
+                            <div class="form-group">
+                                <i class="fa fa-font"></i>@Html.Label("Type: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.Type, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3" id="SingleTypeDiv" style="display:none;">
+                            <div class="form-group">
+                                <i class="fa fa-star"></i> @Html.Label(" Convertor Type: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.SingleType, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3" id="RatingDiv" style="display:none;">
+                            <div class="form-group">
+                                <i class="fa fa-bolt"></i> @Html.Label(" Rating: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.Rating, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3" id="SingleRatingDiv" style="display:none;">
+                            <div class="form-group">
+                                <i class="fa fa-star"></i> @Html.Label(" WTG Capacity: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.SingleRating, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                            </div>
+                        </div>
+
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <i class="fa fa-calendar"></i> @Html.Label("Expected Close Date: ")
+                                @Html.TextBoxFor(m => m.ExpCloseDate, string.Empty, new { @class = "form-control bold-text", @readonly = "true" })
+
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.CallType) && Model.CallType == EnumCls.CallType.L2)
+                    {
+                        display = "block";
+                    }
+                    else
+                    {
+                        display = "none";
+                    }
+
+                    <div class="col-sm-3" id="IdIsErrorCorrection" style="display:@display">
+                        <div class="form-group">
+
+                            <i class="fa fa-pencil-square"></i> @Html.Label("Type of Document Change:") <label class="MandatoryAsterick">*</label>
+
+                            <div class="radio_grp" style="margin-left:1px;margin-top:5px;">
+                                @Html.RadioButtonFor(model => model.IsErrorCorrection, 1, new { @class = "radio", @name = "IsErrorCorrection" }) &nbsp; Error Correction
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.IsErrorCorrection, 2, new { @class = "radio", @name = "IsErrorCorrection" }) &nbsp; Improvement
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3" id="IdDocumentChange" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-pencil-square"></i> @Html.Label("Document Change:") <label class="MandatoryAsterick">*</label>
+                            <div class="radio_grp" style="margin-left:1px;margin-top:5px;">
+                                @Html.RadioButtonFor(model => model.DocumentChange, 0, new { @class = "radioDocumentChange", @name = "DocumentChange", @style = "display:none", @checked = "true" })
+
+                                @Html.RadioButtonFor(model => model.DocumentChange, 1, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; IICAR
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.DocumentChange, 2, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; EIICAR
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.DocumentChange, 3, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; QCPIR
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div id="divChangesRequiredInDoc" class="col-sm-3" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-share"></i> @Html.Label("Changes Required in Doc/Rev: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ChangesRequiredInDoc, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div id="divClauseNo" class="col-sm-3" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-industry"></i> @Html.Label("Clause No/Point No: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ClauseNo, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div id="divToBeAmended" class="col-sm-6" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-microchip"></i> @Html.Label("To Be Amended As (if required attach document):")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ToBeAmended, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-folder-open"></i> @Html.Label(" Attachment: (Maximum Upload size 100MB)")
+                            <div class="path" id="path"></div>
+                            @if (ViewBag.Attachments != null)
+                            {
+                                <div id="UploadDocs">
+                                    @Html.Partial("UploadedDocs")
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("  Request Description: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.RequestDiscription, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("  Reason For Requirement: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.ReasonForRequirement, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    @if (((Model.TiketId > 0) && (Model.Status == (int)EnumCls.RequestStatus.Query_To_User || Model.Status == (int)EnumCls.RequestStatus.Closed || Model.Status == (int)EnumCls.RequestStatus.Approved || Model.Status == (int)EnumCls.RequestStatus.Reject)) || _userInfo.DomainID != Model.RequesterDomainId)
+                    {
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <i class="fa fa-comments"></i> @Html.Label(" Assignee/Approver Remark  : ") <label class="MandatoryAsterick">*</label>
+                                @Html.TextAreaFor(m => m.AssigneeRemark1, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6" id="linkid">
+                            <div class="form-group">
+                                <i class="fa fa-external-link"></i> @Html.Label("Link : ")
+                                @Html.TextAreaFor(m => m.Link, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                            </div>
+                        </div>
+                    }
+
+                    @if (((((Model.Status == (int)EnumCls.RequestStatus.Resolved))) || Model.Status == (int)EnumCls.RequestStatus.Closed || Model.Status == (int)EnumCls.RequestStatus.Re_open))
+                    {
+                        <div class="col-sm-6" id="CloseOpenRemarkDiv">
+                            <div class="form-group">
+                                @if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <i class="fa fa-comments"></i> @Html.Label("Close/Re-open remark : ", new { id = "lblComment" }) <label class="MandatoryAsterick">*</label>
+                                }
+                                else
+                                {
+                                    <i class="fa fa-comments"></i> @Html.Label("SAP Closure Remark : ", new { id = "lblComment" }) <label class="MandatoryAsterick">*</label>
+                                }
+
+                                @Html.TextAreaFor(m => m.CloseReopenRemark, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </div>
+    </div>
+    <!-- Create Form Card End -->
+
+    @if (Model.TiketId > 0)
+    {
+        <!-- History Card Start -->
+        <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+                <div class="container-fluid px-3">
+                    <div class="d-flex justify-content-between">
+                        <span class="heading">History</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-2">
+                <div class="container-fluid p-0 table-responsive">
+                    <table id="tblHistory" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Action By</th>
+                                <th>Log Description</th>
+                                <th>Remark</th>
+                                @if (Model.CallType == EnumCls.CallType.L5)
+                                {
+                                    <th>Link</th>
+                                }
+                                <th>Action Taken On</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (@ViewBag.lstActivityLog != null)
+                            {
+                                foreach (var item in ViewBag.lstActivityLog)
+                                {
+                                    <tr>
+                                        <td>@item.EmpName</td>
+                                        <td>@item.LogDescription</td>
+                                        <td>@item.Remarks</td>
+                                        @if (Model.CallType == EnumCls.CallType.L5)
+                                        {
+                                            string NetworkLink = item.Link;
+                                            string Link = "file://" + NetworkLink.Replace('\\', '/');
+                                            //<td><a href="@item.Link" target="_blank">@item.Link</a></td>
+                                            <td><a href="#" onclick="copyLinkToClipboard(event, '@Html.Raw(HttpUtility.JavaScriptStringEncode(NetworkLink))')">@item.Link</a></td>
+                                        }
+                                        <td>@item.ActionTakenOn</td>
+                                        <td>@item.StatusName</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    }
+
+    <!-- History Card End -->
+</div>
+
+<div style="display:none" id="divDialog">
+    @if (Model.TiketId > 0)
+    {
+        <div style="margin-bottom:10px;">
+            <div class="card-body p-2">
+                <div class="container-fluid p-0 table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                @if (Model.SLADays > 1)
+                                {
+                                    <th>Reminder 1</th>
+                                }
+
+                                @if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <th>Reminder 2</th>
+                                }
+
+                                <th>Escalation 1</th>
+
+                                @if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <th>Escalation 2</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                @if (Model.SLADays > 1)
+                                {
+                                    <td style="color:teal">@Model.Reminder1</td>
+                                }
+
+                                @if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <td style="color:orange">@Model.Reminder2</td>
+                                }
+
+                                <td style="color:red">@Model.Escalation1</td>
+
+                                @if (Model.CallType == EnumCls.CallType.L1)
+                                {
+                                    <td style="color:red">@Model.Escalation2</td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+<div style="display:none" id="divApproversDialog">
+    @if (Model.TiketId > 0)
+    {
+        <div style="margin-bottom:10px;">
+            <div class="card-body p-2">
+                <div class="container-fluid p-0 table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                @*<th>Expected Start Time</th>
+                                    <th>Expected End Time</th>*@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.Approvers != null)
+                            {
+                                <tr>
+                                    <td>Approver 1</td>
+                                    <td>@ViewBag.Approvers.SCMQAName (@ViewBag.Approvers.SCMDomainId) </td>
+                                    @*<td>@ViewBag.Approvers.SCMStartTime</td>
+                                        <td>@ViewBag.Approvers.SCMCloseTime</td>*@
+                                    <td>@ViewBag.Approvers.SCMStatus</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Approver 2</td>
+                                    <td>@ViewBag.Approvers.Approver1Name (@ViewBag.Approvers.Approver1DomainId) </td>
+                                    @*<td>@ViewBag.Approvers.SCMCloseTime</td>
+                                        <td>@ViewBag.Approvers.Approver1CloseTime</td>*@
+                                    <td>@ViewBag.Approvers.Approver1Status</td>
+                                </tr>
+
+
+                                <tr>
+                                    <td>Approver 3</td>
+                                    <td>@ViewBag.Approvers.Approver2Name (@ViewBag.Approvers.Approver2DomainId) </td>
+
+                                    @*@if (Model.CallType == EnumCls.CallType.L2)
+                                        {
+                                            <td>@ViewBag.Approvers.Approver1CloseTime</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@ViewBag.Approvers.SCMCloseTime</td>
+                                        }
+
+                                        <td>@ViewBag.Approvers.Approver2CloseTime</td>*@
+                                    <td>@ViewBag.Approvers.Approver2Status</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td>Approver 4</td>
+                                    <td>@ViewBag.Approvers.Approver3Name (@ViewBag.Approvers.Approver3DomainId) </td>
+                                    @*<td>@ViewBag.Approvers.Approver2CloseTime</td>
+                                        <td>@ViewBag.Approvers.Approver3CloseTime</td>*@
+                                    <td>@ViewBag.Approvers.Approver3Status</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td>Approver 5</td>
+                                    <td>@ViewBag.Approvers.Approver4Name (@ViewBag.Approvers.Approver4DomainId) </td>
+                                    <td>@ViewBag.Approvers.Approver4Status</td>
+
+                                </tr>
+
+                                if (Model.CallType == EnumCls.CallType.L3)
+                                {
+                                    <tr>
+                                        <td>Approver 6</td>
+                                        <td>@ViewBag.Approvers.Approver5Name (@ViewBag.Approvers.Approver5DomainId) </td>
+                                        <td>@ViewBag.Approvers.Approver5Status</td>
+                                    </tr>
+
+                                }
+
+
+                                <tr>
+                                    <td>SME</td>
+                                    <td>@ViewBag.Approvers.SMEName (@ViewBag.Approvers.SMEDomainId) </td>
+                                    <td>@ViewBag.Approvers.SMEStatus</td>
+                                </tr>
+
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<!-- Bootstrap Multiselect CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.min.css" rel="stylesheet" />
+
+<!-- Bootstrap Multiselect JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.jquery.min.js"></script>
+
+
+<script type="text/javascript">
+	$(".loader").fadeOut("slow");
+	var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+    var RequestStatus = {
+        Create: 0,
+        Open: 1,
+        Resolved: 2,
+        Closed: 3,
+        InProgress: 4,
+        Query_To_User: 5,
+        Re_categorize_Request: 6,
+        Reject: 7,
+        Re_open: 8,
+        Approved: 9,
+        Transfer_Call:10,
+    };
+
+    let files = [];
+    var fileToUpload='';
+
+
+    $(document).ready(function () {
+        $(".chosen-select").chosen({
+            width: "100%",
+            placeholder_text_multiple: "Select WTG Models",
+            no_results_text: "No results found!",
+            allow_single_deselect: true
+        });
+    });
+
+    $(document).ready(function () {
+
+        $("#file1").on('change', function () {
+            files = [...this.files];
+            renderFiles(files);
+        })
+
+        $("#file1").on('click', function () {
+            $("#file1").value = '';
+        })
+
+		$("#SingleSubAssemblyDiv").hide();
+        $("#SingleWTGModelDiv").hide();
+        $("#wtglifetimeid").hide();
+        $("#linkid").hide();
+
+
+		$(".fa-search").click(function () {
+			$("#RequestAreaModal").modal('show');
+		});
+
+		$("#btn-back").attr("href", '@Url.Action("Index", "Advsearch")');
+
+		$("#tblHistory").dataTable({
+			searching: true,
+			paging: true,
+			ordering: false,
+            info: true
+		});
+
+        if (location.href.includes('?')) {
+            history.pushState({}, null, location.href.split('?')[0]);
+        }
+
+
+        if (parseInt(model["TiketId"]) > 0) {
+            if (model.CallType === "L5") {
+                // Show L5 dropdowns
+                //$("#Flex5Model, #WTGCertificate, #LoadCondition, #WTGLifetime, #WTGModelL5").show();
+                //$("#Category, #AssemblyMain, #SubAssembly, #SingleSubAssembly, #WTGModel, #SingleWTGModel").hide();
+
+                $("#FlexwindandsiteModel,#Wtgcertification, #drpHubHeight, #LaodCondition,#drpDepartment,#divCustomername, #divsitename,#divsiteno, #divsitelocation, #drpWtgModelL5,  #linkid,#SingleTypeDiv,#MultipleWTGModelDiv,#SingleRatingDiv").show();
+                $("#categoryDiv, #drpassembly, #drpsubassembly, #drpWtgModel").hide();
+
+
+                // Append options to L5 dropdowns
+                $("#RequestType").append("<option value='" + model["RequestType"] + "'>" + model["RequestType"] + "</option>")
+                $("#Flex5Model").append("<option value='" + model["Flex5Model"] + "'>" + model["Flex5Model"] + "</option>")
+                $("#WTGCertificate").append("<option value='" + model["WTGCertificate"] + "'>" + model["WTGCertificate"] + "</option>")
+                $("#LoadCondition").append("<option value='" + model["LoadCondition"] + "'>" + model["LoadCondition"] + "</option>")
+                $("#WTGLifetime").append("<option value='" + model["WTGLifetime"] + "'>" + model["WTGLifetime"] + "</option>")
+                $("#WTGModelL5").append("<option value='" + model["WTGModelL5"] + "'>" + model["WTGModelL5"] + "</option>")
+                $("#HubHeight").append("<option value='" + model["HubHeight"] + "'>" + model["HubHeight"] + "</option>")
+                var wtgModelsString = model["OtherAffectedWTGModel"];
+                var selectedValues = model["OtherAffectedWTGModel"]; // Example: ["s122", "s33"]
+
+                $("#OtherAffectedWTGModel").empty(); // Clear old options
+
+                if (Array.isArray(wtgModelsString)) {
+                    // It's already an array
+                    $.each(wtgModelsString, function (index, value) {
+                        var isSelected = selectedValues && selectedValues.includes(value);
+                        $("#OtherAffectedWTGModel").append("<option value='" + value + "'" + (isSelected ? " selected" : "") + ">" + value + "</option>");
+                    });
+                } else if (typeof wtgModelsString === "string" && wtgModelsString.trim() !== "") {
+                    // It's a string, split by '/'
+                    var wtgModels = wtgModelsString.split('/');
+                    $.each(wtgModels, function (index, value) {
+                        var trimmedValue = value.trim();
+                        var isSelected = selectedValues && selectedValues.includes(trimmedValue);
+                        $("#OtherAffectedWTGModel").append("<option value='" + trimmedValue + "'" + (isSelected ? " selected" : "") + ">" + trimmedValue + "</option>");
+                    });
+                }
+
+                // Refresh Chosen or Select2 if used
+                $("#OtherAffectedWTGModel").trigger("chosen:updated");
+
+
+                // Refresh Chosen if used
+                $("#OtherAffectedWTGModel").trigger("chosen:updated");
+
+
+
+                $("#Type").append("<option value='" + model["Type"] + "'>" + model["Type"] + "</option>")
+                $("#SingleType").append("<option value='" + model["SingleType"] + "'>" + model["SingleType"] + "</option>")
+                $("#Rating").append("<option value='" + model["Rating"] + "'>" + model["Rating"] + "</option>")
+                $("#SingleRating").append("<option value='" + model["SingleRating"] + "'>" + model["SingleRating"] + "</option>")
+
+            } else
+            {
+
+
+                $("#Category").append("<option value='" + model["Category"] + "'>" + model["Category"] + "</option>")
+                $("#AssemblyMain").append("<option value='" + model["AssemblyMain"] + "'>" + model["AssemblyMain"] + "</option>")
+                $("#SubAssembly").append("<option value='" + model["SubAssembly"] + "'>" + model["SubAssembly"] + "</option>")
+                $("#SingleSubAssembly").append("<option value='" + model["SubAssembly"] + "'>" + model["SubAssembly"] + "</option>")
+                $("#WTGModel").append("<option value='" + model["WTGModel"] + "'>" + model["WTGModel"] + "</option>")
+                $("#SingleWTGModel").append("<option value='" + model["WTGModel"] + "'>" + model["WTGModel"] + "</option>")
+                $("#RequestType").append("<option value='" + model["RequestType"] + "'>" + model["RequestType"] + "</option>")
+            }
+
+			 $("#RequestDiscription").prop("disabled", true);
+			 $("#ReasonForRequirement").prop("disabled", true);
+			 $("#RequestType").prop("disabled", true);
+			 $("#Category").prop("disabled", true);
+			 $("#AssemblyMain").prop("disabled", true);
+			 $("#SubAssembly").prop("disabled", true);
+			 $("#WTGModel").prop("disabled", true);
+             $("#AssigneeRemark1").prop("disabled", true);
+            $("#Status").prop("disabled", true);
+            $("#CloseReopenRemark").prop("disabled", true);
+            // for call L5//
+            $("#Flex5Model").prop("disabled", true);
+            $("#HubHeight").prop("disabled", true);
+            $("#WTGCertificate").prop("disabled", true);
+            $("#LoadCondition").prop("disabled", true);
+            $("#WTGLifetime").prop("disabled", true);
+            $("#WTGModelL5").prop("disabled", true);
+
+            $("#OtherAffectedWTGModel").prop("disabled", true);
+
+
+            $("#OtherAffectedWTGModel").trigger("chosen:updated");
+            $("#Type").prop("disabled", true);
+            $("#SingleType").prop("disabled", true);
+            $("#Rating").prop("disabled", true);
+            $("#SingleRating").prop("disabled", true);
+
+            $("#CustomerName").prop("disabled", true);
+            $("#SiteName").prop("disabled", true);
+            $("#SiteNo").prop("disabled", true);
+            $("#SiteLocation").prop("disabled", true);
+            $("#SiteLocation").prop("disabled", true);
+
+		}
+	});
+
+
+    function renderFiles(files) {
+        let row = 0;
+        $('.path').html('')
+
+        if (files.length) {
+            $('.path').append(`Total Selected Files: <b>${files.length}</b></br >`);
+
+            files.forEach(({ name, size }, index) => {
+                const fileEl = $('<div class="file-item">')
+                const text = $('<span>', {
+                    html: `${++row}- ${name} (<b>${parseFloat(size / 1024 / 1024).toFixed(2) }</b> MB) &nbsp;&nbsp;&nbsp;&nbsp;`
+                })
+                const btn = $('<button>', {
+                    text: 'X'
+                })
+
+                btn.on('click', function () {
+                    files.splice(index, 1)
+                    renderFiles(files)
+                    $("#file1").files.splice(index);
+                })
+
+                fileEl.append(text)
+                fileEl.append(btn)
+
+                $('.path').append(fileEl);
+                $('.path').append('<hr />')
+            })
+        }
+    }
+
+
+
+
+	function getResetForm() {
+		$("#form")[0].reset();
+		$("#SpecificSuggestionUnit").addClass("d-none");
+	}
+
+	function PopulateDropDown(dropDownId, list) {
+		$(dropDownId).empty();
+		$("#AssigneeName").val("");
+		$("#AssigneeId").val("");
+		$("#AssigneeDomainId").val("");
+		$("#CallType").val("");
+		if (list.length > 1) {
+			$(dropDownId).append("<option value='Select'>Select</option>");
+		}
+		$.each(list, function (index, row) {
+			if (row != "") {
+				$(dropDownId).append("<option value='" + row + "'>" + row + "</option>")
+			} else {
+				$(dropDownId).append("<option value='" + row + "'> Blank </option>")
+			}
+		});
+    }
+
+</script>
+
+<!--Show Reminder and Escalation matrix -->
+<script>
+    var applyButton = {
+        text: "OK",
+        click: CloseDialog
+    }
+
+
+    $(function () {
+        $("#showDialog").click(function () { DisplayUpdateCustomerDialog(); });
+    });
+
+    function DisplayUpdateCustomerDialog() {
+
+        $("#divDialog").dialog({
+            height: 225,
+            width: 600,
+            title: "Reminder Log"
+        });
+    }
+
+    function CloseDialog() {
+        $("#divDialog").dialog("close");
+    }
+
+
+    $(function () {
+        $("#showDialogApprovers").click(function () { DisplayApproversDialog(); });
+    });
+
+    function DisplayApproversDialog() {
+
+        $("#divApproversDialog").dialog({
+            height: 400,
+            width: 700,
+            title: "Approvers"
+        });
+    }
+
+    function CloseDialog() {
+        $("#divApproversDialog").dialog("close");
+    }
+
+</script>

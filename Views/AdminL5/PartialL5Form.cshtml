@@ -1,0 +1,865 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model AssigneeMaster
+@{
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<div>
+
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">L5 Node Master Details</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("SubmitCallL5Master", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "formL2" }))
+            {
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-rocket"></i>  @Html.Label("  Request Type: ")
+                        @Html.TextBoxFor(m => m.RequestType, new { @class = "form-control" })
+                        @Html.HiddenFor(m => m.CallType)
+                        @Html.HiddenFor(m => m.AssigneeId)
+
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-server "></i> @Html.Label(" WTG Model: ")
+                        @Html.TextBoxFor(m => m.WTGModel, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-server "></i> @Html.Label(" Hub Height: ")
+                        @Html.TextBoxFor(m => m.HubHeight, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-certificate"></i> @Html.Label(" WTG Certification: ")
+                        @Html.TextBoxFor(m => m.WTGCertificate, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="FlexwindandsiteModel">
+                    <div class="form-group">
+                        <i class="fa fa-group"></i> @Html.Label("Flex 5 W&S Model :  ")
+                        @Html.TextBoxFor(m => m.Flex5Model, new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa  fa-spinner"></i> @Html.Label(" Load Condition:  ")
+                        @Html.TextBoxFor(m => m.LoadCondition, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa  fa-cogs"></i> @Html.Label(" WTG Lifetime:  ")
+                        @Html.TextBoxFor(m => m.WTGLifetime, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                @*<div id="divCustomername" class="col-sm-3" style="color:blue">
+            <div class="form-group">
+                <i class="fa fa-user-circle-o"></i> @Html.Label("Customer Name: ")
+                @Html.TextBoxFor(m => m.CustomerName, string.Empty, new { @class = "form-control" })
+            </div>
+        </div>
+        <div id="divsitename" class="col-sm-3" style="color:mediumvioletred">
+            <div class="form-group">
+                <i class="fa fa-pencil"></i> @Html.Label("Site Name: ")
+                @Html.TextBoxFor(m => m.SiteName, string.Empty, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div id="divsiteno" class="col-sm-3" style="color:orangered;">
+            <div class="form-group">
+                <i class="fa fa-pencil"></i> @Html.Label("Site No: ")
+                @Html.TextBoxFor(m => m.SiteNo, string.Empty, new { @class = "form-control" })
+            </div>
+        </div>
+        <div id="divsitelocation" class="col-sm-3" >
+            <div class="form-group">
+                <i class="fa fa-map-marker"></i> @Html.Label("Site Location: ")
+                @Html.TextBoxFor(m => m.SiteLocation, string.Empty, new { @class = "form-control" })
+            </div>
+        </div>*@
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-building  "></i> @Html.Label(" Department: ")
+                        @Html.TextBoxFor(m => m.Department, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search  "></i> @Html.Label("Search Approver 1: ")
+                        @Html.TextBoxFor(m => m.SCMNameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label("Approver 1 Name: ")
+                        @Html.TextBoxFor(m => m.SCMQAName, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 1 Domain Id: ")
+                        @Html.TextBoxFor(m => m.SCMDomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("Approver 1 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.SCMSLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search "></i> @Html.Label("Search Approver 2: ")
+                        @Html.TextBoxFor(m => m.SearchApprover2Name, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label("  Approver 2 Name: ")
+                        @Html.TextBoxFor(m => m.Approver2Name, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label("  Approver 2 DomainId: ")
+                        @Html.TextBoxFor(m => m.Approver2DomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label(" Approver 2 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.Approver2SLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search "></i> @Html.Label("Search Approver 3 : ")
+                        @Html.TextBoxFor(m => m.SearchApprover3Name, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 3 Name: ")
+                        @Html.TextBoxFor(m => m.Approver3Name, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 3 DomainId: ")
+                        @Html.TextBoxFor(m => m.Approver3DomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("Approver 3 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.Approver3SLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search  "></i> @Html.Label("Search Approver 4: ")
+                        @Html.TextBoxFor(m => m.SearchApprover4Name, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 4 Name: ")
+                        @Html.TextBoxFor(m => m.Approver4Name, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 4 DomainId: ")
+                        @Html.TextBoxFor(m => m.Approver4DomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("Approver 4 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.Approver4SLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search  "></i> @Html.Label("Search Approver 5: ")
+                        @Html.TextBoxFor(m => m.SearchApprover5Name, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 5 Name: ")
+                        @Html.TextBoxFor(m => m.Approver5Name, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 5 DomainId: ")
+                        @Html.TextBoxFor(m => m.Approver5DomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("Approver 5 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.Approver5SLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search  "></i> @Html.Label("Search Approver 6: ")
+                        @Html.TextBoxFor(m => m.SearchApprover6Name, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 6 Name: ")
+                        @Html.TextBoxFor(m => m.Approver6Name, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" Approver 6 DomainId: ")
+                        @Html.TextBoxFor(m => m.Approver6DomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("Approver 6 SLA (Days): ")
+                        @Html.TextBoxFor(m => m.Approver6SLA, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-search  "></i> @Html.Label("Search SME: ")
+                        @Html.TextBoxFor(m => m.SMENameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" SME Name : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.TextBoxFor(m => m.SMEName, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user "></i> @Html.Label(" SME Domain Id: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.TextBoxFor(m => m.SMEDomainId, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("SME (Days) : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.TextBoxFor(m => m.SLADaysSME1, new { @class = "form-control", @type = "number", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-clock-o "></i> @Html.Label("SLA Timeline (Days): ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.TextBoxFor(m => m.ProposedSLA, new { @class = "form-control", @type = "number", @readonly = "readonly", onchange = "SLAChanged()" })
+                    </div>
+                </div>
+
+            </div>
+                <br />
+                <div style="margin-bottom:35px;">
+                    <div style="display: flex; bottom: 10px; right: 35px; position: absolute">
+                        <span>
+                            <button id="btnSubmit" style="width: 110px;" name="submit" value="submit" class="btn btn-right btn-block btn-success"><i class="fa fa-paper-plane"></i> Submit</button>
+                        </span>
+
+                        @if (Model.AssigneeId > 0)
+                        {
+                            <span style="margin-left:15px !important;">
+                                <a href="@Url.Action("deleteMasterNode", "Admin", new { AssigneeId = Model.AssigneeId })" id="btnDelete" style="width: 110px;" name="Delete" value="Delete" class="delete btn btn-right btn-block btn-danger"><i class="fa fa-paper-plane"></i> Delete</a>
+                            </span>
+                        }
+
+                        @*<span style="margin-left:15px !important;">
+                                <a href="javascript:void(0)" id="btnReset" style="width: 110px;" class="btn btn-right btn-block btn-info"><i class="fa fa-recycle"></i>  Reset</a>
+                            </span>*@
+
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+
+
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+
+        $('.delete').click(function () {
+            return confirm('Are you sure want to delete?');
+        });
+
+
+        $("#SMENameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#SMEName").val(ui.item.label); // Hidden field setting value
+                $("#SMEDomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+
+        $("#SCMNameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#SCMQAName").val(ui.item.label); // Hidden field setting value
+                $("#SCMDomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+
+        $("#SearchApprover2Name").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#Approver2Name").val(ui.item.label); // Hidden field setting value
+                $("#Approver2DomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+
+        $("#SearchApprover3Name").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#Approver3Name").val(ui.item.label); // Hidden field setting value
+                $("#Approver3DomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+
+        $("#SearchApprover4Name").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#Approver4Name").val(ui.item.label); // Hidden field setting value
+                $("#Approver4DomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+        $("#SearchApprover5Name").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#Approver5Name").val(ui.item.label); // Hidden field setting value
+                $("#Approver5DomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+        $("#SearchApprover6Name").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#Approver6Name").val(ui.item.label); // Hidden field setting value
+                $("#Approver6DomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+
+        $("#SearchSAPUserName").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#SAPUserName").val(ui.item.label); // Hidden field setting value
+                $("#SAPUserDomainId").val(ui.item.value); // Hidden field setting value
+                $("#SAPUserEmail").val(ui.item.email); // Hidden field setting value
+                return false;
+            },
+        });
+
+    });
+
+
+    function SLAChanged() {
+
+        var SCMSLA = 0;
+        if ($("#SCMSLA").val()) {
+            SCMSLA = parseInt($("#SCMSLA").val());
+        }
+
+
+        var Approver2SLA = 0;
+        if ($("#Approver2SLA").val()) {
+            Approver2SLA = parseInt($("#Approver2SLA").val());
+        }
+
+        var Approver3SLA = 0;
+        if ($("#Approver3SLA").val()) {
+            var Approver3SLA = parseInt($("#Approver3SLA").val());
+        }
+
+        var Approver4SLA = 0;
+        if ($("#Approver4SLA").val()) {
+            var Approver4SLA = parseInt($("#Approver4SLA").val());
+        }
+
+        var SMESLA = 0;
+        if ($("#SLADaysSME1").val()) {
+            SMESLA = parseInt($("#SLADaysSME1").val());
+        }
+
+        var _ProposedSLA = SCMSLA + Approver2SLA + Approver3SLA + Approver4SLA + SMESLA;
+        $("#ProposedSLA").val(_ProposedSLA);
+	}
+
+
+
+    $("#formL2").submit(function (e) {
+
+        var _requestType = $("#RequestType").val();
+        if (!_requestType) {
+            toastr.warning("Please enter RequestType", "Warning");
+            return false;
+        }
+
+        var _Flex5model = $("#Flex5Model").val();
+        if (_Flex5model == null) {
+            toastr.warning("Please enter Flex5 W & S Model", "Warning");
+            return false;
+        }
+
+        var _WTGCertificate = $("#WTGCertificate").val();
+        if (_WTGCertificate == null) {
+            toastr.warning("Please enter WTG Certificate", "Warning");
+            return false;
+        }
+
+        var _LoadCondition = $("#LoadCondition").val();
+        if (_LoadCondition == null) {
+            toastr.warning("Please enter load condition", "Warning");
+            return false;
+        }
+
+        var _WTGmodel = $("#WTGModel").val();
+        if (!_WTGmodel) {
+            toastr.warning("Please enter WTGModel", "Warning");
+            return false;
+        }
+
+        var _Department = $("#Department").val();
+        if (!_Department) {
+            toastr.warning("Please enter Department", "Warning");
+            return false;
+        }
+
+        var _SCMDomainId = $("#SCMDomainId").val();
+        if (_SCMDomainId) {
+            var _SCMQAName = $("#SCMQAName").val();
+
+            if (!_SCMQAName) {
+                toastr.warning("Please enter SCM Name", "Warning");
+                return false;
+            }
+
+
+            if (!_SCMDomainId) {
+                toastr.warning("Please enter SCM DomainId", "Warning");
+                return false;
+            }
+
+            var _SCMSLA = $("#SCMSLA").val();
+            if (!_SCMSLA || parseInt(_SCMSLA) <= 0) {
+                toastr.warning("SCM SLA should be greater than 0", "Warning");
+                return false;
+            }
+        }
+
+
+        var _Approver2DomainId = $("#Approver2DomainId").val();
+        if (_Approver2DomainId) {
+            var _Approver2Name = $("#Approver2Name").val();
+            if (!_Approver2Name) {
+                toastr.warning("Please enter Approver 2 Name", "Warning");
+                return false;
+            }
+
+
+            if (!_Approver2DomainId) {
+                toastr.warning("Please enter Approver 2 DomainId", "Warning");
+                return false;
+            }
+
+            var _Approver2SLA = $("#Approver2SLA").val();
+            if (!_Approver2SLA || parseInt(_Approver2SLA) <= 0) {
+                toastr.warning("Approver 2 SLA should be greater than 0", "Warning");
+                return false;
+            }
+        }
+
+
+        var _Approver3DomainId = $("#Approver3DomainId").val();
+        if (_Approver3DomainId) {
+            var _Approver3Name = $("#Approver3Name").val();
+            if (!_Approver3Name) {
+                toastr.warning("Please enter Approver 3 Name", "Warning");
+                return false;
+            }
+
+            if (!_Approver3DomainId) {
+                toastr.warning("Please enter Approver 3 DomainId", "Warning");
+                return false;
+            }
+
+            var _Approver3SLA = $("#Approver3SLA").val();
+            if (!_Approver3SLA || parseInt(_Approver3SLA) <= 0) {
+                toastr.warning("Approver 3 SLA should be greater than 0", "Warning");
+                return false;
+            }
+        }
+
+        var _Approver4DomainId = $("#Approver4DomainId").val();
+        if (_Approver4DomainId) {
+            var _Approver4Name = $("#Approver4Name").val();
+            if (!_Approver4Name) {
+                toastr.warning("Please enter Approver 4 Name", "Warning");
+                return false;
+            }
+
+
+            if (!_Approver4DomainId) {
+                toastr.warning("Please enter Approver 4 DomainId", "Warning");
+                return false;
+            }
+
+            var _Approver4SLA = $("#Approver4SLA").val();
+            if (!_Approver4SLA || parseInt(_Approver4SLA) <= 0) {
+                toastr.warning("Approver 4 SLA should be greater than 0", "Warning");
+                return false;
+            }
+        }
+
+        var _SMEName = $("#SMEName").val();
+
+        if (!_SMEName) {
+            toastr.warning("Please enter SME Name", "Warning");
+            return false;
+        }
+
+        var _SMEDomainId = $("#SMEDomainId").val();
+        if (!_SMEDomainId) {
+            toastr.warning("Please enter SME DomainId", "Warning");
+            return false;
+        }
+
+        var _SLADaysSME1 = $("#SLADaysSME1").val();
+        if (!_SLADaysSME1 || parseInt(_SLADaysSME1) <= 0) {
+            toastr.warning("SLA Days SME should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _ProposedSLA = $("#ProposedSLA").val();
+        if (!_ProposedSLA || parseInt(_ProposedSLA) <=0) {
+            toastr.warning("ProposedSLA should be greater than 0", "Warning");
+            return false;
+        }
+
+        $(".loader").fadeIn();
+
+    });
+
+
+</script>

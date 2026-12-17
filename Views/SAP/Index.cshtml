@@ -1,0 +1,80 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model PartialTaskListClass
+@{
+    ViewBag.Title = "SAP";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="heading">
+                Request to be Closed
+            </span>
+        </div>
+
+
+    </div>
+    <div class="card-body table-responsive">
+        <br />
+        <div id="lstMySearchResult">
+            <div id="lstMyTask">
+                <div>
+                    <table id="tblMyTask" class="tblApproval display no-footer" cellspacing="0" border="1" style="width: 100%;" role="grid">
+                        <thead>
+                            <tr class="text-center">
+                                <th>Ticket No.</th>
+                                <th>Requester</th>
+                                <th>RequestType</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Open Date</th>
+                                <th>Expected Close Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.RequestList)
+                            {
+                                <tr>
+                                    <td class="text-center">@(item.TiketId)</td>
+                                    <td>@Utility.UppercaseFirstEach(item.RequesterName)</td>
+                                    <td>@(item.RequestType)</td>
+                                    <td>@(item.Category)</td>
+                                    <td>@(item.RequestDiscription)</td>
+                                    <td>@(item.CreatedDate)</td>
+                                    <td>@(item.ExpCloseDate)</td>
+                                    <td>@(item.StatusName)</td>
+
+                                    <td class="centertd">
+                                        <a href="@Url.Action("CloseRequest", "SAP", new { Id = item.TiketId})" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="Edit"><i class="fa fa-edit"></i> </a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table><br />
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+     var _user = @Html.Raw(Json.Encode(_userInfo));
+    $(document).ready(function () {
+
+        $("#btn-back").attr("href", '@Url.Action("Index", "Home")');
+
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+
+    });
+
+</script>

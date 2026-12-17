@@ -1,0 +1,229 @@
+﻿@using System.Web.Optimization;
+@using TSD.Models;
+
+@{
+    ViewBag.Title = "_PartialTSDRejectionRate";
+}
+
+@model List<TSD.Models.TSDRejectionRate>
+
+<style>
+    .chart-wrapper {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    #tsdRejectionRateChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+
+<div class="chart-wrapper">
+    <canvas id="tsdRejectionRateChart"></canvas>
+</div>
+
+<script type="text/javascript">
+    (function () {
+
+        const ctxRejection = document.getElementById('tsdRejectionRateChart').getContext('2d');
+
+        const labelsRejection = @Html.Raw(Json.Encode(Model.Select(m => m.Month)));
+        const totalCountDataRejection = @Html.Raw(Json.Encode(Model.Select(m => m.TotalCount)));
+        const rejectedCountDataRejection = @Html.Raw(Json.Encode(Model.Select(m => m.RejectedCount)));
+        const targetDataRejection = @Html.Raw(Json.Encode(Model.Select(m => m.Target)));     // Target %
+        const rejectionRateDataRejection = @Html.Raw(Json.Encode(Model.Select(m => m.RejectionRate))); // Rejection Rate %
+
+        const chartDataRejection = {
+            labels: labelsRejection,
+            datasets: [
+                {
+                    label: 'Total Count  (YTD)',
+                    data: totalCountDataRejection,
+                    backgroundColor: '#2F9E4F',
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'Rejected Count  (YTD)',
+                    data: rejectedCountDataRejection,
+                    backgroundColor: '#FF0000',
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'Rejection Rate (YTD wise %)',
+                    data: rejectionRateDataRejection,
+                    type: 'line',
+                    borderColor: '#f9a0a0',
+                    backgroundColor: '#f9a0a0',
+                    borderWidth: 2,
+                    fill: false,
+                    yAxisID: 'y-axis-left',
+                    pointRadius: 1,
+                    pointBackgroundColor: '#f9a0a0',
+                    order: 1
+                },
+                {
+                    label: 'Target (%)',
+                    data: targetDataRejection,
+                    type: 'line',
+                    borderColor: '#BAB8B8',
+                    backgroundColor: '#BAB8B8',
+                    borderWidth: 2,
+                    fill: false,
+                    yAxisID: 'y-axis-left',
+                    pointRadius: 1,
+                    pointBackgroundColor: '#BAB8B8',
+                    order: 1,
+                    //datalabels: {
+                    //    display: true,
+                    //    align: 'end',
+                    //    anchor: 'end',
+                    //    color: 'black',
+                    //    font: {
+                    //        weight: 'bold',
+                    //        size: 12
+                    //    },
+                    //    formatter: function (value) {
+                    //        return value + '%';
+                    //    }
+                    //}
+                }
+            ]
+        };
+
+        function getStepSize(max, divisions = 5) {
+            const rawStep = Math.ceil(max / divisions);
+            if (rawStep <= 50) return 50;
+            if (rawStep <= 100) return 100;
+            return Math.ceil(rawStep / 100) * 100;
+        }
+
+        const maxTotal = Math.max(...totalCountDataRejection, ...rejectedCountDataRejection);
+        const dynamicStepSize = getStepSize(maxTotal);
+
+        const chartOptionsRejection = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'Rejection Rate (YTD)',
+                    font: {
+                        size: 18,
+                        weight: 'bold'
+                    },
+                    padding: {
+                        top: 10,
+                        bottom: 20
+                    }
+                },
+                datalabels: {
+                    display: true,
+                    font: {
+                        weight: 'bold'
+                    },
+                    color: '#000',
+                    formatter: function (value, context) {
+                        if (context.dataset.type !== 'line') {
+                            return value > 0 ? value : '';
+                        }
+                        return '';
+                    },
+                    clip: false
+                }
+            },
+            layout: {
+                padding: {
+                    top: 20,
+                    left: 20,
+                    right: 20,
+                    bottom: 20
+                }
+            },
+            scales: {
+                //'y-axis-left': {
+                //    type: 'linear',
+                //    position: 'left',
+                //    beginAtZero: true,
+                //    // max: 100, // Uncomment for fixed 0–100%, or leave commented for dynamic scaling
+                //    title: {
+                //        display: true,
+                //        text: '% of SLA adherence'
+                //    },
+                //    ticks: {
+                //        callback: function (value) {
+                //            return value + '%';
+                //        }
+                //    },
+                //    grid: {
+                //        drawOnChartArea: false
+                //    }
+                //},
+                //'y-axis-right': {
+                //    type: 'linear',
+                //    position: 'right',
+                //    beginAtZero: true,
+                //    stacked: true,
+                //    title: {
+                //        display: true,
+                //        text: 'No of Request '
+                //    },
+                //    ticks: {
+                //        stepSize: dynamicStepSize
+                //    }
+                //}
+
+                'y-axis-left': {
+                    type: 'linear',
+                    position: 'right',
+                    beginAtZero: true,
+                    max: 12, // Limit to 100%
+                    title: {
+                        display: true,
+                        text: '% of Rejection Rate'
+                    },
+                    ticks: {
+                        callback: function (value) {
+                            return value + '%';
+                        }
+                    },
+                    grid: {
+                        drawOnChartArea: false
+                    }
+                },
+                'y-axis-right': {
+                    type: 'linear',
+                    position: 'left',
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'No of Request '
+                    },
+                    ticks: {
+                        stepSize: dynamicStepSize
+                    },
+                    stacked: true
+                }
+            }
+        };
+
+        new Chart(ctxRejection, {
+            type: 'bar',
+            data: chartDataRejection,
+            options: chartOptionsRejection,
+            plugins: [ChartDataLabels]
+        });
+    })();
+
+</script>

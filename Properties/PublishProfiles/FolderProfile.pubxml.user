@@ -1,0 +1,640 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\SushantMindnerves\PublishFolder\TSD</_PublishTargetUrl>
+    <History>True|2026-11-03T10:37:35.8963096Z||;True|2026-09-01T14:40:06.8271763+05:30||;True|2026-08-20T09:27:07.2427018+05:30||;True|2026-08-18T18:04:21.0230491+05:30||;True|2026-08-18T16:47:28.7827932+05:30||;True|2026-07-28T16:56:27.9919574+05:30||;True|2026-07-28T16:56:12.6602626+05:30||;True|2026-04-06T18:18:37.9858171+05:30||;True|2026-04-06T18:16:27.1854277+05:30||;True|2026-04-06T12:14:42.7406319+05:30||;True|2026-04-01T18:28:46.5609995+05:30||;True|2026-03-30T14:03:12.6467606+05:30||;True|2026-03-27T17:02:58.8164385+05:30||;True|2026-03-27T15:54:51.5231367+05:30||;True|2026-03-19T19:42:43.7722837+05:30||;False|2026-03-19T19:41:35.9799051+05:30||;True|2025-12-30T18:19:53.4824793+05:30||;True|2025-12-22T15:01:16.6975616+05:30||;True|2025-12-16T12:52:45.0578861+05:30||;True|2025-12-16T12:29:52.6833576+05:30||;True|2025-12-16T12:22:24.3303913+05:30||;True|2025-11-14T16:40:27.2725730+05:30||;True|2025-11-14T15:44:28.5970855+05:30||;False|2025-11-14T15:07:23.8716394+05:30||;True|2025-09-01T12:32:53.0552677+05:30||;True|2025-09-01T10:19:39.2405338+05:30||;True|2025-08-29T18:35:14.3101337+05:30||;False|2025-08-29T18:33:22.6664821+05:30||;False|2025-08-29T18:33:13.9717526+05:30||;True|2025-08-20T14:24:17.3356743+05:30||;False|2025-08-20T14:22:37.2735094+05:30||;True|2025-08-14T14:41:33.8453826+05:30||;True|2025-07-31T17:56:02.5693242+05:30||;True|2025-07-31T17:54:16.8201518+05:30||;True|2025-07-31T10:09:12.3403542+05:30||;True|2025-07-31T09:55:51.4271768+05:30||;True|2025-07-01T14:14:04.6782012+05:30||;True|2025-06-27T18:01:32.5095730+05:30||;True|2025-06-27T18:01:19.5942385+05:30||;True|2025-05-19T17:48:21.8382437+05:30||;True|2025-04-28T16:31:10.8675114+05:30||;True|2025-04-28T15:19:11.9708916+05:30||;True|2025-04-14T15:57:49.0590073+05:30||;True|2024-12-12T14:33:56.5285962+05:30||;True|2024-12-12T14:33:38.3915132+05:30||;True|2024-09-10T15:18:13.5539898+05:30||;True|2024-09-10T14:20:16.4090636+05:30||;True|2024-09-09T19:16:02.6596290+05:30||;True|2024-09-09T16:34:55.8050571+05:30||;True|2024-09-06T15:32:47.6066233+05:30||;True|2024-09-06T10:36:28.4600671+05:30||;True|2024-09-06T10:35:10.5988292+05:30||;True|2024-09-06T09:26:20.9846501+05:30||;True|2024-09-04T16:50:49.5443514+05:30||;True|2024-09-03T18:26:51.2529377+05:30||;True|2024-09-02T17:48:25.5250170+05:30||;True|2024-09-02T13:31:32.1568426+05:30||;True|2024-08-30T10:37:20.4293798+05:30||;True|2024-08-12T14:16:02.0355717+05:30||;True|2024-08-08T11:45:28.7514347+05:30||;True|2024-08-08T11:45:20.7900347+05:30||;True|2024-08-08T11:36:38.2955499+05:30||;True|2024-08-07T19:22:15.9233232+05:30||;True|2024-08-07T19:19:39.6876307+05:30||;True|2024-08-05T14:48:48.2389979+05:30||;True|2024-08-05T09:43:24.4285890+05:30||;True|2024-07-31T14:08:44.5728890+05:30||;True|2024-07-31T09:48:11.6849521+05:30||;True|2024-07-29T15:07:03.8449887+05:30||;True|2024-07-29T15:06:47.5924897+05:30||;True|2024-07-25T14:31:59.3215234+05:30||;True|2024-07-25T14:27:25.5078707+05:30||;False|2024-07-25T14:25:55.2025596+05:30||;False|2024-07-25T14:25:39.6599089+05:30||;True|2023-12-13T12:35:52.9200523+05:30||;True|2023-12-13T11:14:30.6868144+05:30||;True|2023-12-13T11:14:12.2282579+05:30||;True|2023-12-12T17:12:15.6600382+05:30||;True|2023-12-08T15:03:30.0315387+05:30||;True|2023-12-08T15:02:00.7926054+05:30||;True|2023-12-08T15:00:18.6342605+05:30||;True|2023-12-08T14:34:30.5635112+05:30||;True|2023-12-08T14:33:37.1085965+05:30||;True|2023-12-08T14:31:55.1030374+05:30||;True|2023-12-08T14:30:35.8379673+05:30||;True|2023-12-08T14:29:02.1693035+05:30||;True|2023-12-08T14:26:32.9365888+05:30||;True|2023-12-08T12:58:09.3880534+05:30||;True|2023-12-08T12:36:41.2404780+05:30||;True|2023-12-08T12:24:21.5591874+05:30||;True|2023-10-17T10:09:35.5957542+05:30||;True|2023-10-13T16:56:22.4892758+05:30||;True|2023-09-25T12:15:24.7319729+05:30||;True|2023-09-25T12:13:10.7225753+05:30||;True|2023-09-25T12:10:54.4832980+05:30||;True|2023-09-12T12:48:04.8687012+05:30||;True|2023-09-08T12:32:17.6337943+05:30||;True|2023-09-07T11:02:16.5250755+05:30||;True|2023-09-06T12:01:02.7428783+05:30||;True|2023-08-23T12:07:41.0294389+05:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>07/17/2024 14:49:24</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="bin/App_global.asax.compiled">
+      <publishTime>11/03/2026 16:07:32</publishTime>
+    </File>
+    <File Include="bin/App_global.asax.dll">
+      <publishTime>11/03/2026 16:07:32</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>07/17/2024 14:49:26</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>07/17/2024 14:49:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>07/17/2024 14:49:30</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>07/17/2024 14:49:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>07/17/2024 14:49:44</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>07/17/2024 14:49:46</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>07/17/2024 14:49:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>04/30/2025 11:38:04</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>04/30/2025 11:38:04</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>07/17/2024 14:49:36</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>04/30/2025 11:38:04</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>07/17/2024 14:49:28</publishTime>
+    </File>
+    <File Include="bin/TSD.dll">
+      <publishTime>11/03/2026 16:07:24</publishTime>
+    </File>
+    <File Include="bin/TSD.dll.config">
+      <publishTime>10/27/2026 15:44:26</publishTime>
+    </File>
+    <File Include="bin/TSD.pdb">
+      <publishTime>11/03/2026 16:07:24</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>07/17/2024 14:49:52</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/custom-styles.css">
+      <publishTime>12/31/2025 10:44:51</publishTime>
+    </File>
+    <File Include="Content/datatables.min.css">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/Document/Email Notification.docx">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="Content/Document/PPT Testing.pdf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="Content/Document/SAP code template.xlsx">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/Document/TGPM-OP-011685_Technical Service Desk %28TSD%29 User Guide.pdf">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/Document/TGPM-OP-011685_Technical Service Desk %28TSD%29 User Guide_Bk.pdf">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/Document/TSD Portal Implementation_Solution Design.ppt">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="Content/font-awesome.min.css">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/active-user.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/login-page-background-01.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/notification.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/page-loader.gif">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/sort_asc.png">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/sort_asc_disabled.png">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/sort_both.png">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/sort_desc.png">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/sort_desc_disabled.png">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/images/Suzlon-logo-white-png.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/suzlon-logo.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/Suzlon_Logo_White.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/S_Favicon_Green.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/top-banner-inside.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/add.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/back.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/dashboard %281%29.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/dashboard.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/data-management.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/hand-shake.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/refresh.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/images/User_dashboard/transfer.png">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/jquery-ui.min.css">
+      <publishTime>08/06/2024 10:42:20</publishTime>
+    </File>
+    <File Include="Content/login-page-background-01.png">
+      <publishTime>10/01/2023 12:49:32</publishTime>
+    </File>
+    <File Include="Content/Login.css">
+      <publishTime>07/17/2024 14:49:56</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/toastr/toastr.css">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Content/toastr/toastr.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Controllers/DeputyController.cs">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/ionicons.eot">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/ionicons.svg">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/ionicons.ttf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/ionicons.woff">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/materialdesignicons-webfont.eot">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/materialdesignicons-webfont.svg">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/materialdesignicons-webfont.ttf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/materialdesignicons-webfont.woff">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/materialdesignicons-webfont.woff2">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/themify.eot">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/themify.svg">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/themify.ttf">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="fonts/themify.woff">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="libman.json">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Models/Deputy.cs">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="Models/RequestDeputy.cs">
+      <publishTime>01/01/0001 00:00:00</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="PrecompiledApp.config">
+      <publishTime>11/03/2026 16:07:25</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.js">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.min.js">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.min.map">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.slim.js">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.slim.min.js">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.7.1.slim.min.map">
+      <publishTime>12/09/2025 18:21:35</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Scripts/_references.js">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/AddNode.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Admin/CreateForm.cshtml">
+      <publishTime>04/01/2026 18:19:14</publishTime>
+    </File>
+    <File Include="Views/Admin/Create_HOD_HOS.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/HOD_HOS_Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialL1Form.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialL2Form.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialL3Form.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialL4Form.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialL5Form.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Admin/PartialTaskTable.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Admin/UpdateNode.cshtml">
+      <publishTime>04/01/2026 18:19:14</publishTime>
+    </File>
+    <File Include="Views/Admin/UploadedDocs.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/AdminL5/AddComponent.cshtml">
+      <publishTime>04/01/2026 18:19:14</publishTime>
+    </File>
+    <File Include="Views/AdminL5/AddNode.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdminL5/Create_HOD_HOS.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdminL5/HOD_HOS_Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdminL5/Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdminL5/PartialL5Form.cshtml">
+      <publishTime>09/09/2024 09:34:08</publishTime>
+    </File>
+    <File Include="Views/AdminL5/PartialTaskTable.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdminL5/UpdateNode.cshtml">
+      <publishTime>04/01/2026 18:19:14</publishTime>
+    </File>
+    <File Include="Views/AdvanceSearchL5/DisplayRequest.cshtml">
+      <publishTime>12/16/2025 12:25:59</publishTime>
+    </File>
+    <File Include="Views/AdvanceSearchL5/Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdvanceSearchL5/PartialAdvExportTableL5.cshtml">
+      <publishTime>12/16/2025 12:29:36</publishTime>
+    </File>
+    <File Include="Views/AdvanceSearchL5/PartialAdvsearchTableL5.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/AdvanceSearchL5/UploadedDocs.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Advsearch/DisplayRequest.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Advsearch/Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Advsearch/PartialAdvExportTable.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Advsearch/PartialAdvsearchTable.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Advsearch/UploadedDocs.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Auth/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Auth/MailFormate.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Deputy/AssignDeputy.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Deputy/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/DeputyAdmin/AssignDeputy.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/DeputyAdmin/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/DeputyAdminL5/AssignDeputy.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/DeputyAdminL5/Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Home/CreateForm.cshtml">
+      <publishTime>09/01/2026 13:59:27</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>07/17/2024 14:50:18</publishTime>
+    </File>
+    <File Include="Views/Home/PartialMyInstanceTable.cshtml">
+      <publishTime>08/18/2026 17:14:40</publishTime>
+    </File>
+    <File Include="Views/Home/PartialTaskTable.cshtml">
+      <publishTime>09/02/2024 15:58:14</publishTime>
+    </File>
+    <File Include="Views/Home/UploadedDocs.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/KPIChart/Index.cshtml">
+      <publishTime>10/27/2026 18:47:57</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialCallsType.cshtml">
+      <publishTime>04/06/2026 12:12:11</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialDepartmentWiseChart.cshtml">
+      <publishTime>04/06/2026 12:11:59</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialOpenPieChart.cshtml">
+      <publishTime>04/01/2026 18:20:54</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialServiceQualityTrend.cshtml">
+      <publishTime>04/06/2026 12:11:59</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialSLA_Adherence.cshtml">
+      <publishTime>11/03/2026 12:18:22</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialSLA_Adherence_CallType.cshtml">
+      <publishTime>11/03/2026 12:23:34</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialTSDRejectionRate.cshtml">
+      <publishTime>04/06/2026 12:11:59</publishTime>
+    </File>
+    <File Include="Views/KPIChart/_PartialWTGModelWiseChart.cshtml">
+      <publishTime>04/06/2026 12:11:59</publishTime>
+    </File>
+    <File Include="Views/Login/Index.cshtml">
+      <publishTime>03/18/2026 17:09:47</publishTime>
+    </File>
+    <File Include="Views/SAP/CloseRequest.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/SAP/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/SAP/UploadedDocs.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Shared/_BodyHeader.cshtml">
+      <publishTime>03/18/2026 17:09:01</publishTime>
+    </File>
+    <File Include="Views/Shared/_BodyHeaderAdmin.cshtml">
+      <publishTime>03/18/2026 17:09:11</publishTime>
+    </File>
+    <File Include="Views/Shared/_BodyHeaderL5.cshtml">
+      <publishTime>03/18/2026 17:08:20</publishTime>
+    </File>
+    <File Include="Views/Shared/_Footer.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Shared/_Header.cshtml">
+      <publishTime>03/18/2026 17:09:25</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>03/18/2026 15:50:51</publishTime>
+    </File>
+    <File Include="Views/Shared/_Sidebar.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Transfer/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/Transfer/TransferRequest.cshtml">
+      <publishTime>07/17/2024 14:50:20</publishTime>
+    </File>
+    <File Include="Views/TransferAdmin/Index.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/TransferAdmin/TransferRequest.cshtml">
+      <publishTime>07/17/2024 14:50:20</publishTime>
+    </File>
+    <File Include="Views/TransferAdminL5/Index.cshtml">
+      <publishTime>07/17/2024 14:50:20</publishTime>
+    </File>
+    <File Include="Views/TransferAdminL5/TransferRequest.cshtml">
+      <publishTime>07/17/2024 14:50:20</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>04/30/2025 11:38:06</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>11/03/2026 16:07:25</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

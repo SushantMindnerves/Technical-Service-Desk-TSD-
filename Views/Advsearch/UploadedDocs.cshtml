@@ -1,0 +1,73 @@
+﻿@using System.Web.Optimization
+@using TSD.Models
+@{
+    // string FilePath = System.Web.Configuration.WebConfigurationManager.AppSettings["DownloadingPath"].ToString();
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<table id="upload-files" class="display" cellspacing="0" border="0" style="margin-top:10px;">
+    <thead><tr><th>FileName</th><th>Download</th></tr></thead>
+    <tbody>
+        @if (ViewBag.Attachments != null)
+        {
+            foreach (var item in ViewBag.Attachments)
+            {
+                 <tr>
+                    <td>@item.FileName</td>
+                    <td style="text-align:center;">
+                        <a href="@Url.Action("downloadFile","Home", new { UUID = item.UUID })" target="_blank" class="btn btn-sm btn-info" data-toggle="tooltip" title="@item.FileName"><i class="fa fa-paperclip"></i></a>
+                        @if (((Model.Status == 5 || Model.Status == 0)) && Model.RequesterDomainId == item.DomainID)
+                        {
+                            <a  href="@Url.Action("deleteFile", "Home", new { AttachId = item.AttachId, TicketId = item.TicketId,Status=Model.Status })" class="delete btn btn-sm btn-info" data-toggle="tooltip" title="@item.FileName"><i class="fa fa-trash"></i></a>
+                        }
+                        </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+@Scripts.Render("~/bundles/jquery")
+<script>
+    $(document).ready(function () {
+        $("#upload-files").DataTable({
+            bFilter: false,
+            bLengthChange: false,
+            bInfo: false,
+            paging: false
+        });
+
+       
+        $('.delete').click(function () {
+            return confirm('Are you sure want to delete?');
+        });
+
+    });
+
+    //function confirm(message, callback) {
+    //    $('<div></div>').appendTo('body')
+    //        .html('<div><p>' + message + '</p></div>') // Append the message
+    //        .dialog({
+    //            resizable: false,
+    //            autoOpen: true,
+    //            modal: true,
+    //            buttons: [{
+    //                text: "Yes",
+    //                click: function () {
+    //                    // Callback on click
+    //                    if (typeof (callback) !== "undefined") {
+    //                        callback();
+    //                    }
+    //                    $(this).dialog('close');
+    //                }
+    //            },
+    //            {
+    //                text: "No",
+    //                click: function () {
+    //                    $(this).dialog('close');
+    //                }
+    //            }]
+    //        });
+    //}
+
+
+    
+</script>

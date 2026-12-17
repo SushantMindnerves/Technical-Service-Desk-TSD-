@@ -1,0 +1,370 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model RequestTicketModel
+@{
+    ViewBag.Title = "Close Request";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="mb-5">
+
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Close Request</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("CloseRequestSPCall", "SAP", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                string display;
+                <div class="row">
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-book"></i> @Html.Label(" Ticket No: ") <label class="MandatoryAsterick">&nbsp;*</label>
+                            <br />
+                            <label class="bold-text" style="margin-left: 20px; font-size: 16px;font-weight:600;">@Model.TiketId</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label("Requestor") <label class="MandatoryAsterick">*</label>
+                            @Html.TextBoxFor(m => m.RequesterName, string.Empty, new { @class = "form-control", @readonly = "true" })
+                            @Html.HiddenFor(m => m.RequesterDomainId)
+                            @Html.HiddenFor(m => m.TiketId)
+                        </div>
+                    </div>
+
+                    @Html.Hidden("CurrentUser", _userInfo.DomainID)
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-phone"></i> @Html.Label(" Requester Contact No: ") <label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.RequesterContact, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-rocket"></i>  @Html.Label("  Request Type: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.RequestType, new { @class = "form-control", @readonly = "true" })
+                            @Html.HiddenFor(m => m.RequesterDomainId)
+                            @Html.HiddenFor(m => m.RequesterEmail)
+                            @Html.HiddenFor(m => m.FileNameToUpload)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o "></i> @Html.Label("Assignee/Approver: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextBoxFor(m => m.Assignee, string.Empty, new { @class = "form-control", @readonly = "true" })
+                            @Html.HiddenFor(m => m.AssigneeId)
+                            @Html.HiddenFor(m => m.AssigneeDomainId)
+                            @Html.HiddenFor(m => m.CallType)
+                            @Html.HiddenFor(m => m.ApproverLevel)
+                            @Html.HiddenFor(m => m.HOD)
+                            @Html.HiddenFor(m => m.HOS)
+                            @Html.HiddenFor(m => m.SLADays)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o "></i> @Html.Label(" Assignee/Approver Email: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextBoxFor(m => m.AssigneeEmail, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group" id="categoryDiv">
+                            <i class="fa fa-group"></i> @Html.Label(" Category:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Category, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa  fa-cog"></i> @Html.Label(" Assembly: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.AssemblyMain, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label(" Sub Assembly:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SubAssembly, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-podcast "></i> @Html.Label(" WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.WTGModel, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                            @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "MenuId", "MenuName"), new { @class = "form-control", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-calendar"></i> @Html.Label("Expected Close Date: ")
+                            @Html.TextBoxFor(m => m.ExpCloseDate, string.Empty, new { @class = "form-control bold-text", @readonly = "true" })
+                        </div>
+                    </div>
+
+
+                    @if (!string.IsNullOrEmpty(Model.CallType) && Model.CallType == EnumCls.CallType.L2)
+                    {
+                        display = "block";
+                    }
+                    else
+                    {
+                        display = "none";
+                    }
+
+                    <div class="col-sm-3" id="IdIsErrorCorrection" style="display:@display">
+                        <div class="form-group">
+
+                            <i class="fa fa-pencil-square"></i> @Html.Label("Type of Document Change:") <label class="MandatoryAsterick">*</label>
+
+                            <div class="radio_grp" style="margin-left:1px;margin-top:5px;">
+                                @Html.RadioButtonFor(model => model.IsErrorCorrection, 1, new { @class = "radio", @name = "IsErrorCorrection" }) &nbsp; Error Correction
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.IsErrorCorrection, 2, new { @class = "radio", @name = "IsErrorCorrection" }) &nbsp; Improvement
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-3" id="IdDocumentChange" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-pencil-square"></i> @Html.Label("Document Change:") <label class="MandatoryAsterick">*</label>
+                            <div class="radio_grp" style="margin-left:1px;margin-top:5px;">
+                                @Html.RadioButtonFor(model => model.DocumentChange, 0, new { @class = "radioDocumentChange", @name = "DocumentChange", @style = "display:none", @checked = "true" })
+
+                                @Html.RadioButtonFor(model => model.DocumentChange, 1, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; IICAR
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.DocumentChange, 2, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; EIICAR
+                                &nbsp;&nbsp;&nbsp;
+                                @Html.RadioButtonFor(model => model.DocumentChange, 3, new { @class = "radioDocumentChange", @name = "DocumentChange" }) &nbsp; QCPIR
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div id="divChangesRequiredInDoc" class="col-sm-3" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-share"></i> @Html.Label("Changes Required in Doc/Rev: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ChangesRequiredInDoc, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div id="divClauseNo" class="col-sm-3" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-industry"></i> @Html.Label("Clause No/Point No: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ClauseNo, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div id="divToBeAmended" class="col-sm-6" style="display:@display">
+                        <div class="form-group">
+                            <i class="fa fa-microchip"></i> @Html.Label("To Be Amended As (if required attach document):")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ToBeAmended, string.Empty, new { @class = "form-control", @readonly = "true" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("  Request Description: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.RequestDiscription, new { @class = "form-control", @rows = 5, @style = "resize:none;", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("  Reason For Requirement: ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.ReasonForRequirement, new { @class = "form-control", @rows = 5, @style = "resize:none;", @readonly = "true" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-sm-6" id="AssigneeRemarkDiv">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("Assignee/Approver Remark  : ", new { id = "lblComment" }) <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.AssigneeRemark1, new { @class = "form-control", @rows = 5, @style = "resize:none;", @readonly = "true" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6" id="AssigneeRemarkDiv">
+                        <div class="form-group">
+                            <i class="fa fa-comments"></i> @Html.Label("SAP Closure Remark : ", new { id = "lblComment" }) <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.CloseReopenRemark, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <i class="fa fa-folder-open"></i> @Html.Label(" Attachment: (Maximum Upload size 100MB)")
+                            <div>
+                                <input type="file" id="file1" class="form-control-file" name="______attachment" multiple />
+                            </div>
+
+                            <div class="path" id="path"></div>
+
+                            @if (ViewBag.Attachments != null)
+                            {
+                                <div id="UploadDocs">
+                                    @Html.Partial("UploadedDocs")
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div style="display:flex;left: 35px;margin-left:20px;">
+                        <div style="margin-bottom:35px;">
+                            <div style="display: flex; right: 35px; position: absolute">
+                                <span>
+                                    <span>
+                                        <button id="btnSubmit" name="close" value="close" class="btn btn-right btn-block btn-success"><i class="fa fa-paper-plane"></i> Close Request</button>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <br />
+
+        </div>
+    </div>
+
+    <br />
+
+    <div class="card" style="margin-top:20px;">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">History</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-2">
+            <div class="container-fluid p-0 table-responsive">
+                <table id="tblHistory" class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Action By</th>
+                            <th>Log Description</th>
+                            <th>Remark</th>
+                            <th>Action Taken On</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (@ViewBag.lstActivityLog != null)
+                        {
+                            foreach (var item in ViewBag.lstActivityLog)
+                            {
+                                <tr>
+                                    <td>@item.EmpName</td>
+                                    <td>@item.LogDescription</td>
+                                    <td>@item.Remarks</td>
+                                    <td>@item.ActionTakenOn</td>
+                                    <td>@item.StatusName</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+	$(".loader").fadeOut("slow");
+
+	var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+    $(document).ready(function () {
+
+        $("#FromDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            minDate: 0,
+            onSelect: function (selected) {
+                var dt = new Date(selected);
+                dt.setDate(dt.getDate());
+                $("#ToDate").datepicker("option", "minDate", dt);
+            }
+        });
+
+        $("#ToDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            minDate: 1,
+            onSelect: function (selected) {
+                var dt = new Date(selected);
+                dt.setDate(dt.getDate());
+                $("#FromDate").datepicker("option", "maxDate", dt);
+            }
+        });
+
+        $("#btn-back").attr("href", '@Url.Action("Index", "SAP")');
+
+        if (location.href.includes('?')) {
+            history.pushState({}, null, location.href.split('?')[0]);
+        }
+
+
+    });
+
+    $("#form").submit(function (e) {
+        var _CloseReopenRemark = $("#CloseReopenRemark").val();
+        if (_CloseReopenRemark == null || _CloseReopenRemark == "") {
+            toastr.warning("Please enter your Close Remark", "Warning");
+            return false;
+        }
+
+        $(".loader").fadeIn();
+
+    });
+
+</script>
+

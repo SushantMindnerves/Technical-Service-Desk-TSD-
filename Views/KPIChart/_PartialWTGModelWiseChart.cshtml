@@ -1,0 +1,105 @@
+﻿@using System.Web.Optimization;
+@using TSD.Models;
+@{
+    ViewBag.Title = "_PartialWTGModelWiseChart";
+}
+
+@model List<TSD.Models.WTGModelWiseModel>
+
+<style>
+    .chart-wrapper {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    #WTGModelWiseChartChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+
+<div class="chart-wrapper">
+    <canvas id="WTGModelWiseChartChart"></canvas>
+</div>
+
+<script type="text/javascript">
+    (function () {
+        const ctxWTGModel = document.getElementById('WTGModelWiseChartChart').getContext('2d');
+
+        const WTGModel = @Html.Raw(Json.Encode(Model.Select(m => m.WTGModel)));
+        const WTGModelTotalCount = @Html.Raw(Json.Encode(Model.Select(m => m.TotalCount)));
+
+        const WTGModelWiseData = {
+            labels: WTGModel,
+            datasets: [{
+                label: 'No of Request ',
+                data: WTGModelTotalCount,
+                backgroundColor: '#2F9E4F',
+                borderColor: '#5cb85c',
+                borderWidth: 1
+            }]
+        };
+
+        const WTGModelWiseOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'WTG Model Wise (YTD)',
+                    font: {
+                        size: 18,
+                        weight: 'bold'
+                    },
+                    padding: {
+                        top: 10,
+                        bottom: 20
+                    }
+                },
+                datalabels: {
+                    display: true,
+                    font: {
+                        weight: 'bold'
+                    },
+                    color: '#000',
+                    formatter: function (value, context) {
+                        return value > 0 ? value : '';
+                    },
+                    clip: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'No of Request '
+                    },
+                    ticks: {
+                        precision: 0 // No decimals
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Models'
+                    }
+                }
+            }
+        };
+
+        new Chart(ctxWTGModel, {
+            type: 'bar',
+            data: WTGModelWiseData,
+            options: WTGModelWiseOptions,
+            plugins: typeof ChartDataLabels !== 'undefined' ? [ChartDataLabels] : []
+        });
+    })();
+</script>

@@ -1,0 +1,340 @@
+@*@using TSD.Models;
+
+    @model List<TSD.Models.SLA_AdherenceModel_CallType>
+    <style>
+        .chart-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        #slaAdherenceCallTypeChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+    </style>
+
+    <div class="chart-wrapper">
+        <canvas id="slaAdherenceCallTypeChart"></canvas>
+    </div>
+
+    @{
+        var data = Model ?? new List<SLA_AdherenceModel_CallType>();
+        var months = data.Select(m => m.Month).Distinct().ToList();
+        var callTypes = data.Select(m => m.CallType).Distinct().ToList();
+        var series = callTypes.Select(ct => new
+        {
+            callType = ct,
+            values = months.Select(mo =>
+            {
+                var row = data.FirstOrDefault(d => d.CallType == ct && d.Month == mo);
+                return row == null ? 0 : row.MonthlyPerforamce;
+            }).ToList()
+        }).ToList();
+        var targets = months.Select(mo => data.Where(d => d.Month == mo).Select(d => d.Target).FirstOrDefault()).ToList();
+    }
+
+    <script type="text/javascript">
+    (function() {
+        const ctx = document.getElementById('slaAdherenceCallTypeChart').getContext('2d');
+
+        const labels = @Html.Raw(Json.Encode(months));
+        const series = @Html.Raw(Json.Encode(series));
+        const targetData = @Html.Raw(Json.Encode(targets));
+
+        const palette = ['#4da5ee', '#2F9E4F', '#FF9800', '#9C27B0', '#E91E63', '#009688', '#795548', '#607D8B'];
+
+        const datasets = series.map(function (s, i) {
+            const color = palette[i % palette.length];
+
+            return {
+                label: s.callType,
+                data: s.values,
+                type: 'bar',
+                backgroundColor: color,
+                borderColor: color,
+                borderWidth: 1
+            };
+        });
+
+        datasets.push({
+            label: 'Target (%)',
+            data: targetData,
+            type: 'line',
+            borderColor: '#FF0000',
+            backgroundColor: '#FF0000',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            fill: false,
+            pointRadius: 3,
+            yAxisID: 'y'
+        });
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'SLA Adherence Trend - Call Type Wise',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: false
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Performance (%)'
+                        },
+                        ticks: {
+                            callback: function (value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    })();
+    </script>*@
+
+
+@using TSD.Models;
+@model List<TSD.Models.SLA_AdherenceModel_CallType>
+
+<style>
+    .chart-wrapper {
+        width: 100%;
+        height: 100%;
+        min-height: 450px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    #slaAdherenceCallTypeChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+
+    .filter-panel {
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="filter-panel">
+    <label><b>Call Type :</b></label>
+    <select id="ddlCallType" class="form-control" style="width:200px;display:inline-block;">
+        <option value="L1">L1</option>
+        <option value="L2">L2</option>
+        <option value="L5">L5</option>
+    </select>
+</div>
+
+<div class="chart-wrapper">
+    <canvas id="slaAdherenceCallTypeChart"></canvas>
+</div>
+
+@{
+    var chartData = Model.Select(x => new
+    {
+        x.Month,
+        x.CallType,
+        x.SLAMeetsTickets,
+        x.SLANotMeetsTickets,
+        x.OpenRequests,
+        x.OpenRequestsSLANotMeet,
+        x.MonthlyPerforamce,
+        x.Target
+    }).ToList();
+}
+
+<script>
+
+(function () {
+
+    const allData = @Html.Raw(Json.Encode(chartData));
+
+    let chartInstance = null;
+
+    function BindChart(callType) {
+
+        const filtered = allData.filter(x => x.CallType === callType);
+
+        const months = filtered.map(x => x.Month);
+        const slaMet = filtered.map(x => x.SLAMeetsTickets);
+        const slaNotMet = filtered.map(x => x.SLANotMeetsTickets);
+        const performance = filtered.map(x => x.MonthlyPerforamce);
+        const openRequests = filtered.map(x => x.OpenRequests);
+        const openRequestsSLANotMeet = filtered.map(x => x.OpenRequestsSLANotMeet);
+        const target = filtered.map(x => x.Target);
+
+        const ctx = document.getElementById('slaAdherenceCallTypeChart').getContext('2d');
+
+        if (chartInstance) {
+            chartInstance.destroy();
+        }
+
+        chartInstance = new Chart(ctx, {
+            data: {
+                labels: months,
+                datasets: [
+                    {
+                        label: 'Open Requests',
+                        data: openRequests,
+                        type: 'bar',
+                        backgroundColor: '#FFD700',
+                        stack: 'Stack0'
+                    },
+
+                    {
+                        label: 'Open Requests SLA Not Meet',
+                        data: openRequestsSLANotMeet,
+                        type: 'bar',
+                        backgroundColor: '#FF8C00',
+                        stack: 'Stack0'
+                    },
+                    {
+                        label: 'Cumulative Resolved - SLA Met',
+                        data: slaMet,
+                        type: 'bar',
+                        backgroundColor: '#33a047',
+                        stack: 'Stack0'
+                    },
+                    {
+                        label: 'Cumulative Resolved - SLA Not Met',
+                        data: slaNotMet,
+                        type: 'bar',
+                        backgroundColor: '#ff0000',
+                        stack: 'Stack0'
+                    },
+                    {
+                        label: 'SLA Trend (YTD wise %)',
+                        data: performance,
+                        type: 'line',
+                        borderColor: '#4da5ee',
+                        backgroundColor: '#4da5ee',
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        fill: false,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        label: 'Target (%)',
+                        data: target,
+                        type: 'line',
+                        borderColor: '#808080',
+                        backgroundColor: '#808080',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 2,
+                        fill: false,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    title: {
+                        display: true,
+                        text: 'SLA Adherence (YTD) - ' + callType,
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+
+                    legend: {
+                        position: 'bottom'
+                    },
+
+                    datalabels: {
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        },
+                        formatter: function (value, context) {
+
+                            if (context.dataset.type === 'line')
+                                return '';
+
+                            return value > 0 ? value : '';
+                        }
+                    }
+                },
+
+                scales: {
+
+                    x: {
+                        stacked: true
+                    },
+
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'No of Requests'
+                        }
+                    },
+
+                    y1: {
+                        position: 'right',
+                        beginAtZero: true,
+                        min: 0,
+                        max: 100,
+
+                        title: {
+                            display: true,
+                            text: '% of SLA adherence'
+                        },
+
+                        ticks: {
+                            callback: function (value) {
+                                return value + '%';
+                            }
+                        },
+
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    }
+
+    BindChart('L1');
+
+    $('#ddlCallType').change(function () {
+        BindChart($(this).val());
+    });
+
+})();
+</script>

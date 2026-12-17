@@ -1,0 +1,330 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model AssigneeMaster
+@{
+    ViewBag.Title = "Add Node";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    label.switch {
+        margin-bottom: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 15px;
+            width: 15px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider,
+    input[type="checkbox"]:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:focus + input[type="hidden"] + .slider,
+    input[type="checkbox"]:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider:before,
+    input[type="checkbox"]:checked + .slider:before {
+        trans
+            : translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    /*.ui-widget {
+        font-size: 0.7em !important;
+    }*/
+
+    .bold-text {
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    input[type='file'] {
+        color: rgba(0, 0, 0, 0)
+    }
+
+    .reminder-color {
+        background: #ffd800;
+    }
+
+    .escalation-color {
+        background: #ffd800;
+    }
+
+    .blink {
+        animation: blink 2s steps(5, start) infinite;
+        -webkit-animation: blink 1s steps(5, start) infinite;
+    }
+
+    @@keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    @@-webkit-keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    .ui-dialog .ui-dialog-titlebar {
+        background: #0884b8;
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        color: #fff !important;
+    }
+
+    .ui-dialog .ui-dialog-buttonpane button {
+        background: #0884b8;
+        color: #fff !important;
+        border: #fff !important;
+    }
+
+    .ui-widget.ui-widget-content {
+        border: 1px solid #0884b8;
+    }
+</style>
+
+<div class="mb-5">
+    <!-- Create Form Card Start -->
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Add Node</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row radio_grp">
+                <div style="margin-left:20px;" id="L1Id" class="callType dashboardStatus dashboardStatusActive">
+                    <a class="countStyle center" style="color:#ffffff;">
+                        L1
+                    </a>
+                </div>
+
+                <div id="L2Id" class="callType dashboardStatus">
+                    <a class="countStyle" style="color:#ffffff;">
+                        L2
+                    </a>
+                </div>
+
+                <div id="L3Id" class="callType dashboardStatus">
+                    <a class="countStyle" style="color:#ffffff;">
+                        L3
+                    </a>
+                </div>
+                <div id="L4Id" class="callType dashboardStatus">
+                    <a class="countStyle" style="color:#ffffff;">
+                        L4
+                    </a>
+                </div>
+                
+            </div>
+
+
+            <div id="nodeData" style="margin-top:10px;">
+                @Html.Partial("PartialL1Form", Model);
+            </div>
+
+            @*<div id="nodeDataL1" style="margin-top:10px;">
+            @Html.Partial("PartialL1Form", Model);
+        </div>
+
+        <div id="nodeDataL2" style="margin-top:10px;">
+            @Html.Partial("PartialL2Form", Model);
+        </div>
+
+        <div id="nodeDataL3" style="margin-top:10px;">
+            @Html.Partial("PartialL3Form", Model);
+        </div>*@
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<script type="text/javascript">
+    $(".loader").fadeOut("slow");
+    var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+
+    $(document).ready(function () {
+        $("#btn-back").attr("href", '@Url.Action("Index", "Admin")');
+
+        ////$("#nodeDataL2").attr("style", "display:none");
+        ////$("#nodeDataL3").attr("style", "display:none");
+
+        $("#L1Id").click(function () {
+            removeActiveCallType();
+            $("#L1Id").addClass("dashboardStatusActive");
+            //$("#nodeDataL1").attr("style", "display:");
+            //$("#nodeDataL2").attr("style", "display:none");
+            //$("#nodeDataL3").attr("style", "display:none");
+
+
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("LoadL1Partial", "Admin")",
+                datatype: "json",
+                async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+                }
+            });
+
+        });
+
+        $("#L2Id").click(function () {
+            removeActiveCallType();
+            $("#L2Id").addClass("dashboardStatusActive");
+            //$("#nodeDataL1").attr("style", "display:none");
+            //$("#nodeDataL2").attr("style", "display:");
+            //$("#nodeDataL3").attr("style", "display:none");
+
+
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("LoadL2Partial", "Admin")",
+                datatype: "json",
+                async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+                }
+            });
+
+        });
+
+        $("#L3Id").click(function () {
+            removeActiveCallType();
+            $("#L3Id").addClass("dashboardStatusActive");       
+
+
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("LoadL3Partial", "Admin")",
+                datatype: "json",
+                async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+                }
+            });
+        });
+
+        $("#L4Id").click(function () {
+            removeActiveCallType();
+            $("#L4Id").addClass("dashboardStatusActive");         
+
+
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("LoadL4Partial", "Admin")",
+                datatype: "json",
+                async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+                }
+            });
+        });
+
+
+        @*$("#L5Id").click(function () {
+            removeActiveCallType();
+            $("#L5Id").addClass("dashboardStatusActive");         
+
+
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("LoadL5Partial", "Admin")",
+                datatype: "json",
+                async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+                }
+            });
+        });*@
+
+    });
+
+    function removeActiveCallType() {
+        $(".callType").removeClass("dashboardStatusActive");
+    }
+
+</script>
+
+<script>
+    var applyButton = {
+        text: "OK",
+        click: CloseDialog
+    }
+
+    $(function () {
+        $("#showDialog").click(function () { DisplayUpdateCustomerDialog(); });
+    });
+
+    function DisplayUpdateCustomerDialog() {
+
+        $("#divDialog").dialog({
+            height: 225,
+            width: 600,
+            title: "Reminder Log"
+        });
+    }
+
+    function CloseDialog() {
+        $("#divDialog").dialog("close");
+    }
+
+</script>

@@ -1,0 +1,17 @@
+﻿    <ul class="list-group sticky-top sticky-offset">
+        <li>
+            <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action bg-dark text-white
+           @(ViewContext.RouteData.Values["Controller"].ToString() == "Request" && ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "active" : "")">
+                <i class="fa fa-home fa-fw mr-3"></i> Home
+            </a>
+        </li>
+       
+           
+            <li>
+                <a href="@Url.Action("Index", "Advsearch")" class="list-group-item list-group-item-action bg-dark text-white 
+                   @(ViewContext.RouteData.Values["Controller"].ToString() == "Request" && ViewContext.RouteData.Values["Action"].ToString() == "Report" ? "active" : "")">
+                    <i class="fa fa-file fa-fw mr-3"></i> Reports
+                </a>
+            </li>
+       
+    </ul>

@@ -1,0 +1,652 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model UpdateNode
+@{
+    ViewBag.Title = "Update Node";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    label.switch {
+        margin-bottom: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 15px;
+            width: 15px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider,
+    input[type="checkbox"]:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:focus + input[type="hidden"] + .slider,
+    input[type="checkbox"]:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider:before,
+    input[type="checkbox"]:checked + .slider:before {
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    /*.ui-widget {
+        font-size: 0.7em !important;
+    }*/
+
+    .bold-text {
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    input[type='file'] {
+        color: rgba(0, 0, 0, 0)
+    }
+
+    .reminder-color {
+        background: #ffd800;
+    }
+
+    .escalation-color {
+        background: #ffd800;
+    }
+
+    .blink {
+        animation: blink 2s steps(5, start) infinite;
+        -webkit-animation: blink 1s steps(5, start) infinite;
+    }
+
+    @@keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    @@-webkit-keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    .ui-dialog .ui-dialog-titlebar {
+        background: #0884b8;
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        color: #fff !important;
+    }
+
+    .ui-dialog .ui-dialog-buttonpane button {
+        background: #0884b8;
+        color: #fff !important;
+        border: #fff !important;
+    }
+
+    .ui-widget.ui-widget-content {
+        border: 1px solid #0884b8;
+    }
+</style>
+
+<div class="mb-5">
+    <!-- Create Form Card Start -->
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Update Node</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-rocket"></i>  @Html.Label("  Request Type: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @if (ViewBag.RequestTypelist == null)
+                        {
+                            @Html.DropDownListFor(m => m.RequestType, new SelectList(string.Empty), new { @class = "form-control" })
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(m => m.RequestType, new SelectList(ViewBag.RequestTypelist), new { @class = "form-control", onchange = "RequestTypehanged()" })
+                        }
+
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="categoryDiv">
+                    <div class="form-group">
+                        <i class="fa fa-group"></i> @Html.Label(" Category:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.Category, new SelectList(new List<string>()), new { @class = "form-control", onchange = "Categorychanged()" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="iddrpAssembly">
+                    <div class="form-group">
+                        <i class="fa  fa-cog"></i> @Html.Label(" Assembly: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.AssemblyMain, new SelectList(new List<string>()), new { @class = "form-control", onchange = "Assemblychanged()" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="iddrpSubAssembly">
+                    <div class="form-group">
+                        <i class="fa  fa-cogs"></i> @Html.Label(" Sub Assembly:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.SubAssembly, new SelectList(new List<string>()), new { @class = "form-control", onchange = "SubAssemblychanged()" })
+                    </div>
+                </div>
+
+
+                <div class="col-sm-3" id="drpWtgModelL5"  style="display:none;">
+                    <div class="form-group">
+                        <i class="fa fa-podcast "></i> @Html.Label(" Select WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.WTGModelL5, new SelectList(new List<string>()), new { @class = "form-control", onchange = "HubHeightChanged()" })
+                    </div>
+                </div>
+                <div class="col-sm-3" id="drpHubHeight" style="display:none;" >
+                    <div class="form-group">
+                        <i class="fa fa-podcast "></i> @Html.Label("Hub Height")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.HubHeight, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGCertificatechanged();  FlexFivemodelchanged();" })
+                    </div>
+                </div>
+                <div class="col-sm-3" id="Wtgcertification"  style="display:none;">
+                    <div class="form-group">
+                        <i class="fa fa-certificate"></i> @Html.Label(" WTG Certification  :  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.WTGCertificate, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="FlexwindandsiteModel"  style="display:none;">
+                    <div class="form-group">
+                        <i class="fa  fa-cogs"></i> @Html.Label(" Flex 5 W&S Model :  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.Flex5Model, new SelectList(new List<string>()), new { @class = "form-control", onchange = "LoadConditionchanged();" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="LaodCondition"  style="display:none;">
+                    <div class="form-group">
+                        <i class="fa fa-spinner"></i> @Html.Label("Load Condition:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.LoadCondition, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGLifeTimechanged();  loadConditionChangedForL5();" })
+
+                    </div>
+                </div>
+                <div class="col-sm-3" id="wtglifetimeid">
+                    <div class="form-group">
+                        <i class="fa  fa-cogs"></i> @Html.Label("WTG Life time:  ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.WTGLifetime, new SelectList(new List<string>()), new { @class = "form-control", onchange = "" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3" id="iddrpwtgmodel">
+                    <div class="form-group">
+                        <i class="fa fa-podcast "></i> @Html.Label(" WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                        @Html.DropDownListFor(m => m.WTGModel, new SelectList(new List<string>()), new { @class = "form-control", onchange = "WTGModelchanged()" })
+                    </div>
+                </div>
+            </div>
+
+            <br />
+
+            <div id="nodeDataL5" style="margin-top:-10px;">
+                @*@Html.Partial("PartialL1Form", Model);*@
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+	$(".loader").fadeOut("slow");
+	var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+
+    $(document).ready(function () {
+        $("#btn-back").attr("href", '@Url.Action("Index", "Admin")');
+
+        $("#wtglifetimeid").hide();
+	});
+
+    function RequestTypehanged() {
+		//Form post
+        var _requestType = $("#RequestType").val();
+        handlerequestforWorkflow5(_requestType);
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetCategory", "Home")",
+				datatype: "json",
+				data: { requestType: _requestType },
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#Category", data);
+
+                        $('#AssemblyMain').empty();
+                        $('#SubAssembly').empty();
+                        $('#WTGModel').empty();
+
+                        if (data.length == 1) {
+                            Categorychanged();
+                        }
+
+              }
+			});
+	}
+
+
+     function handlerequestforWorkflow5(_requestType) {
+        
+        var selectedValue = _requestType; // Replace "YourDropdownId" with the actual ID of your dropdown.
+
+        if (selectedValue === "Request for Site Assesment") {
+            // Show the fields related to Site Assessment and hide others
+            $("#FlexwindandsiteModel,#Wtgcertification,#drpHubHeight, #LaodCondition,#drpDepartment,#divCustomername, #divsitename,#divsiteno, #divsitelocation, #drpWtgModelL5").show();
+            $("#categoryDiv, #iddrpAssembly, #iddrpSubAssembly, #iddrpwtgmodel").hide();
+        }
+        else {
+            // Show other fields and hide Site Assessment fields
+            $("#FlexwindandsiteModel,#Wtgcertification,#drpHubHeight  #LaodCondition ,#drpDepartment,#divCustomername, #divsitename,#divsiteno, #divsitelocation,#drpWtgModelL5").hide();
+            $("#categoryDiv, #iddrpAssembly, #iddrpSubAssembly, #iddrpwtgmodel").show();
+        }
+
+        $.ajax({
+            json: 'POST',
+            url: "@Url.Action("GetWTGL5Model", "Home")",
+            datatype: "json",
+            data: { requestType: selectedValue },  // Pass any data you need to the server
+            success: function (data) {
+                PopulateDropDown("#WTGModelL5", data);
+                if (Status != RequestStatus.Re_categorize_Request) {
+                    //$('#WTGCertificate').empty();
+                    //$('#LoadCondition').empty();
+                    //$('#WTGModelL5').empty();
+                    //$('#WTGLifetime').empty();
+                    //$("#wtglifetimeid").hide();
+                    $("#ExpCloseDate").val("");
+                    if (data.length == 1) {
+                        HubHeightChanged();
+                    }
+                }
+            },
+        });
+    }
+
+
+    function HubHeightChanged() {
+        
+		//Form post
+		 var _requestType = $("#RequestType").val();
+         var _wtgModel = $("#WTGModelL5").val();
+         var Status = $("#DefaultCallForStatus").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetHubHeight", "Home")",
+             datatype: "json",
+             data: { requestType: _requestType, wtgmodel: _wtgModel },
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#HubHeight", data);
+                    if (data.length == 1) {
+                        
+                            WTGCertificatechanged();
+                            FlexFivemodelchanged();
+                        }
+				}
+			});
+	}
+
+
+   function WTGCertificatechanged() {
+        
+		//Form post
+		 var _requestType = $("#RequestType").val();
+         var _wtgModel = $("#WTGModelL5").val();
+         var _hubheight = $("#HubHeight").val();
+         var Status = $("#DefaultCallForStatus").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GettypeWTGCertificate", "Home")",
+             datatype: "json",
+             data: { requestType: _requestType, wtgmodel: _wtgModel, hubHeight: _hubheight},
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#WTGCertificate", data);
+                    if (data.length == 1) {
+                        // LoadConditionchanged();
+                    }
+				}
+			});
+    }
+
+     function FlexFivemodelchanged() {
+        
+		//Form post
+		 var _requestType = $("#RequestType").val();
+         var _wtgModel = $("#WTGModelL5").val();
+         var _hubheight = $("#HubHeight").val();
+         var Status = $("#DefaultCallForStatus").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetFlexFiveModel", "Home")",
+             datatype: "json",
+             data: { requestType: _requestType, wtgmodel: _wtgModel, hubHeight: _hubheight},
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#Flex5Model", data);
+                        if (data.length == 1) {
+                          LoadConditionchanged();
+                        }
+				}
+			});
+	}
+
+
+
+    function LoadConditionchanged()
+    {
+
+        
+        var _requestType = $("#RequestType").val();
+        var _wtgModel = $("#WTGModelL5").val();
+        var _hubheight = $("#HubHeight").val();
+        var _wtgcertificate = $("#WTGCertificate").val();
+        var _flexModel = $("#Flex5Model").val();
+
+
+        var Status = $("#DefaultCallForStatus").val();
+
+         $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetLoadCondition", "Home")",
+             datatype: "json",
+             data: { requestType: _requestType, wtgmodel: _wtgModel, hubHeight: _hubheight, flexmodel: _flexModel, wtgcertificate: _wtgcertificate },
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#LoadCondition", data);
+                        if (data.length === 1) {
+                            WTGLifeTimechanged();
+                            ChangedWTGModelAssigneeDetails();
+                    }
+
+				}
+			});
+    }
+
+
+     function WTGLifeTimechanged() {
+    
+         var _requestType = $("#RequestType").val();
+         var _wtgModel = $("#WTGModelL5").val();
+         var _hubheight = $("#HubHeight").val();
+         var _wtgcertificate = $("#WTGCertificate").val();
+         var _flexModel = $("#Flex5Model").val();
+         var _loadcondition = $("#LoadCondition").val();
+         var Status = $("#DefaultCallForStatus").val();
+
+    $.ajax({
+        type: 'POST',
+        url: "@Url.Action("GetWTGLifeTime", "Home")",
+        dataType: "json",
+        data: { requestType: _requestType, wtgmodel: _wtgModel, hubHeight: _hubheight, flexmodel: _flexModel, wtgcertificate: _wtgcertificate, loadcondition: _loadcondition },
+        async: false,
+        success: function (data) {
+
+            if (_loadcondition === "No Exceedance") {
+                $("#wtglifetimeid").show();
+                PopulateDropDown("#WTGLifetime", data);
+            } else {
+                $("#wtglifetimeid").hide();
+                $("#WTGLifetime").empty();
+            }
+
+            if (data.length == 1) {
+                // LoadConditionchanged();
+            }
+        }
+    });
+    }
+
+    function WTGModelchangedL5() {
+    
+    var _requestType = $("#RequestType").val();
+    var _flexModel = $("#Flex5Model").val();
+    var _wtgcertificate = $("#WTGCertificate").val();
+    var _loadcondition = $("#LoadCondition").val();
+    var _wtgmodel = $("#WTGLifetime").val();
+
+    var Status = $("#DefaultCallForStatus").val();
+    $.ajax({
+        type: 'POST',
+        url: "@Url.Action("GetWTGModelL5", "Home")",
+        dataType: "json",
+        data: { requestType: _requestType, flexmodel: _flexModel, wtgcertificate: _wtgcertificate, loadcondition: _loadcondition, wtgmodel: _wtgmodel },
+        async: false,
+        success: function (data) {
+            if (data.length == 1) {
+
+                $("#WTGModelL5").val(data[0].WTGModelL5);
+            } else {
+
+                PopulateDropDown("#WTGModelL5", data);
+            }
+        }
+    });
+}
+
+     function ChangedWTGModelAssigneeDetails() {
+        
+         var _requestType = $("#RequestType").val();
+         var _wtgModel = $("#WTGModelL5").val();
+         var _hubheight = $("#HubHeight").val();
+         var _wtgcertificate = $("#WTGCertificate").val();
+         var _flexModel = $("#Flex5Model").val();
+         var _loadcondition = $("#LoadCondition").val();
+        
+         var Status = $("#DefaultCallForStatus").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetAssigneeForL5Workflow", "Home")",
+             datatype: "json",
+             data: { requestType: _requestType, wtgmodel: _wtgModel, hubHeight: _hubheight, flexmodel: _flexModel, wtgcertificate: _wtgcertificate, loadcondition: _loadcondition },
+				async: false,
+             success: function (data) {
+                 $("#AssigneeId").val(data.AssigneeId);
+                 $("#CallType").val(data.CallType);
+                 $("#Assignee").val(data.SCMQAName);
+                 $("#AssigneeDomainId").val(data.SCMDomainId);
+                 $("#AssigneeEmail").val(data.SCMEmail);
+                 $("#ApproverLevel").val(data.SCMApproverLevel);
+                 $("#SLADays").val(data.SCMSLA);
+                 $("#HOD").val(data.HOD);
+                 $("#HOS").val(data.HOS);
+                 GetExpCloseDate();
+
+             }
+			});
+    }
+
+
+    function loadConditionChangedForL5()
+    {
+        var _requestType = $("#RequestType").val();
+        var _wtgModel = $("#WTGModelL5").val();
+        var _hubheight = $("#HubHeight").val();
+        var _wtgcertificate = $("#WTGCertificate").val();
+        var _flexModel = $("#Flex5Model").val();
+        var _loadcondition = $("#LoadCondition").val();
+
+        $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetAssigneeMasterL5", "AdminL5")",
+            datatype: "json",
+            data: { requestType: _requestType, wtgmodel: _wtgModel, hubheight: _hubheight, wtgcertificate: _wtgcertificate, flexmodel: _flexModel, loadcondition: _loadcondition },
+				async: false,
+                success: function (data) {
+                    $("#nodeDataL5").html(data);
+				}
+			});
+    }
+
+
+	 function Categorychanged() {
+		//Form post
+		 var _requestType = $("#RequestType").val();
+         var _category = $("#Category").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetAssembly", "Home")",
+				datatype: "json",
+				data: { requestType: _requestType, category: _category },
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#AssemblyMain", data);
+
+                        $('#SubAssembly').empty();
+                        $('#WTGModel').empty();
+                        if (data.length == 1) {
+                            Assemblychanged();
+                        }
+
+				}
+			});
+	}
+
+
+	function Assemblychanged() {
+		var _requestType = $("#RequestType").val();
+		var _category = $("#Category").val();
+		var _assembly = $("#AssemblyMain").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetSubAssembly", "Home")",
+				datatype: "json",
+				data: { requestType: _requestType, category: _category, assembly: _assembly },
+				async: false,
+				success: function (data) {
+                    PopulateDropDown("#SubAssembly", data);
+
+                        $('#WTGModel').empty();
+
+                        if (data.length == 1) {
+                            SubAssemblychanged();
+                        }
+
+				}
+			});
+	}
+
+	function SubAssemblychanged() {
+		var _requestType = $("#RequestType").val();
+		var _category = $("#Category").val();
+		var _assembly = $("#AssemblyMain").val();
+		var _sub_assembly = $("#SubAssembly").val();
+
+		 $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetWTGModel", "Home")",
+				datatype: "json",
+			 data: { requestType: _requestType, category: _category, assembly: _assembly, subAssembly: _sub_assembly },
+				async: false,
+			 success: function (data) {
+                 PopulateDropDown("#WTGModel", data);
+                     if (data.length == 1) {
+                         WTGModelchanged();
+                 }
+             }
+			});
+	}
+
+	function WTGModelchanged() {
+		var _requestType = $("#RequestType").val();
+		var _category = $("#Category").val();
+		var _assembly = $("#AssemblyMain").val();
+		var _sub_assembly = $("#SubAssembly").val();
+		var _WTGmodel = $("#WTGModel").val();
+
+        $.ajax({
+				json: 'POST',
+				url: "@Url.Action("GetAssigneeMaster", "Admin")",
+				datatype: "json",
+			    data: { requestType: _requestType, category: _category, assembly: _assembly, subAssembly: _sub_assembly, WTGModel: _WTGmodel },
+				async: false,
+                success: function (data) {
+                    $("#nodeData").html(data);
+				}
+			});
+    }
+
+	function getResetForm() {
+		$("#form")[0].reset();
+		$("#SpecificSuggestionUnit").addClass("d-none");
+    }
+
+    function PopulateDropDown(dropDownId, list) {
+        $(dropDownId).empty();
+
+        if (list.length > 1) {
+            $(dropDownId).append("<option value='Select'>Select</option>");
+        }
+
+        $("#nodeDataL5").html(model);
+
+		$.each(list, function (index, row) {
+			if (row != "") {
+				$(dropDownId).append("<option value='" + row + "'>" + row + "</option>")
+			} else {
+				$(dropDownId).append("<option value='" + row + "'> Blank </option>")
+			}
+		});
+	}
+
+</script>

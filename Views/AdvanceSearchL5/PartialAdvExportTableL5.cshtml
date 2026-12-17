@@ -1,0 +1,324 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model IEnumerable<RequestTicketModelForExport>
+@{
+    ViewBag.Title = "Home";
+}
+<style>
+
+    th {
+        text-align: center;
+    }
+
+    .centertd {
+        text-align: center;
+    }
+
+</style>
+
+
+<div id="lstMyTask">
+    <div>
+        <table id="tblExport" class="tblApproval display no-footer" cellspacing="0" border="1" style="width: 100%;" role="grid">
+            <thead>
+                <tr class="text-center">
+                    <th>Ticket No.</th>
+                    <th>Requestor Name</th>
+                    <th>Requestor DomainId</th>
+
+                    <th>Assignee/Approver Name</th>
+                    <th>Assignee/Approver DomainId</th>
+
+                    <th>Request Type</th>
+                    <th>WTG Model</th>
+
+                    
+                    <th>Other Affected WTG Model</th>
+                    <th>Convertor Type</th>
+                    <th>WTG Capacity</th>
+
+
+
+                    <th>Hub Height</th>
+                    <th>WTG Certificate</th>
+                    <th>Flex 5 W & S Model</th>
+                    <th>Load Condition</th>
+                    <th>WTG LifeTime</th>
+                    <th>Customer Name</th>
+                    <th>Site No</th>
+                    <th>Site Name</th>
+                    <th>Site Location</th>
+                    <th>Call Type</th>
+                    <th>Department</th>
+
+                    <th>Description</th>
+                    <th>Reason for Requirment</th>
+
+                    <th>Assignee/Approver Remark</th>
+                    <th>Close Remark</th>
+                    <th>Re-Open Remark</th>
+                    <th>SAP Closure Remark</th>
+
+                    <th>Approver 1 Name</th>
+                    <th>Approver 1 DomainId</th>
+                    <th>Approver 1 Status</th>
+                    <th>Approver 1 Remark</th>
+                    <th>Approver 1 StartTime</th>
+                    <th>Approver 1 Action taken time</th>
+
+                    <th>Approver 2 Name</th>
+                    <th>Approver 2 DomainId</th>
+                    <th>Approver 2 Status</th>
+                    <th>Approver 2 Remark</th>
+                    <th>Approver 2 StartTime</th>
+                    <th>Approver 2 Action taken time</th>
+
+                    <th>Approver 3 Name</th>
+                    <th>Approver 3 DomainId</th>
+                    <th>Approver 3 Status</th>
+                    <th>Approver 3 Remark</th>
+                    <th>Approver 3 StartTime</th>
+                    <th>Approver 3 Action taken time</th>
+
+                    <th>Approver 4 Name</th>
+                    <th>Approver 4 DomainId</th>
+                    <th>Approver 4 Status</th>
+                    <th>Approver 4 Remark</th>
+                    <th>Approver 4 StartTime</th>
+                    <th>Approver 4 Action taken time</th>
+
+                    <th>Approver 5 Name</th>
+                    <th>Approver 5 DomainId</th>
+                    <th>Approver 5 Status</th>
+                    <th>Approver 5 Remark</th>
+                    <th>Approver 5 StartTime</th>
+                    <th>Approver 5 Action taken time</th>
+
+                    <th>Approver 6 Name</th>
+                    <th>Approver 6 DomainId</th>
+                    <th>Approver 6 Status</th>
+                    <th>Approver 6 Remark</th>
+                    <th>Approver 6 StartTime</th>
+                    <th>Approver 6 Action taken time</th>
+
+                    <th>SME Name</th>
+                    <th>SME DomainId</th>
+                    <th>SME Status</th>
+                    <th>SME Remark</th>
+                    <th>SME StartTime</th>
+                    <th>SME Action taken time</th>
+
+                    <th>SLA Timeline(Days)</th>
+                    <th>SLA Violation Status</th>
+                    <th>Re-opened</th>
+                    <th>Final Status</th>
+
+                    <th>Created Date</th>
+                    <th>Actual Start Time</th>
+                    <th>Resolved Date</th>
+                    <th>Expected Close Date</th>
+                    <th>Actual Close Date</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.listRequestL5 != null)
+                {
+                    foreach (var requestModel in ViewBag.listRequestL5)
+                    {
+                <tr>
+                    <td class="text-center">@(requestModel.TiketId)</td>
+
+                    <td>@Utility.UppercaseFirstEach(requestModel.RequesterName)</td>
+                    <td>@(requestModel.RequesterDomainId)</td>
+
+                    <td>@Utility.UppercaseFirstEach(requestModel.Assignee)</td>
+                    <td>@(requestModel.AssigneeDomainId)</td>
+                    <td>@(requestModel.RequestType)</td>
+                    <td>@(requestModel.WTGModel)</td>
+
+                    <td>@(requestModel.OtherAffectedWTGModel)</td>
+                    <td>@(requestModel.SingleType)</td>
+                    <td>@(requestModel.SingleRating)</td>
+
+                    <td>@(requestModel.HubHeight)</td>
+                    <td>@(requestModel.WTGCertificate)</td>
+                    <td>@(requestModel.Flex5Model)</td>
+
+                    <td>@(requestModel.LoadCondition)</td>
+                    <td>@(requestModel.WTGLifetime)</td>
+                    <td>@(requestModel.CustomerName)</td>
+                    <td>@(requestModel.SiteNo)</td>
+                    <td>@(requestModel.SiteName)</td>
+                    <td>@(requestModel.SiteLocation)</td>
+
+                    <td>@(requestModel.CallType)</td>
+                    <td>@(requestModel.AssigneeDepartment)</td>
+                    <td>@(requestModel.RequestDiscription)</td>
+                    <td>@(requestModel.ReasonForRequirement)</td>
+
+
+                    <td>@(requestModel.AssigneeRemark1)</td>
+
+
+                    @if (requestModel.CallType == EnumCls.CallType.L1 || requestModel.CallType == EnumCls.CallType.L4)
+                    {
+                        <td>@(requestModel.CloseRemark)</td>
+                    }
+                    else
+                    {
+                        <td>&nbsp;</td>
+                    }
+
+                    <td>@(requestModel.ReOpenRemark)</td>
+
+                    @if (requestModel.CallType == EnumCls.CallType.L1 || requestModel.CallType == EnumCls.CallType.L4 || requestModel.CallType == EnumCls.CallType.L5)
+                    {
+                        <td>&nbsp;</td>
+                    }
+                    else
+                    {
+                        <td>@(requestModel.CloseRemark)</td>
+                    }
+
+
+
+                    <td>@(requestModel.SCMDataobj.ApproverName)</td>
+                    <td>@(requestModel.SCMDataobj.DomainId)</td>
+                    <td>@(requestModel.SCMDataobj.Status)</td>
+                    <td>@(requestModel.SCMDataobj.Remarks)</td>
+
+                    @if (requestModel.CallType == EnumCls.CallType.L1)
+                    {
+                        <td>&nbsp;</td>
+                    }
+                    else
+                    {
+                        <td>@(requestModel.StartDate)</td>
+                    }
+                    <td>@(requestModel.SCMDataobj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.Approver1Obj.ApproverName)</td>
+                    <td>@(requestModel.Approver1Obj.DomainId)</td>
+                    <td>@(requestModel.Approver1Obj.Status)</td>
+                    <td>@(requestModel.Approver1Obj.Remarks)</td>
+                    <td>@(requestModel.SCMDataobj.CreatedOn)</td>
+                    <td>@(requestModel.Approver1Obj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.Approver2Obj.ApproverName)</td>
+                    <td>@(requestModel.Approver2Obj.DomainId)</td>
+                    <td>@(requestModel.Approver2Obj.Status)</td>
+                    <td>@(requestModel.Approver2Obj.Remarks)</td>
+
+                    @if (requestModel.CallType == EnumCls.CallType.L4 && requestModel.Approver2Obj.CreatedOn == null)
+                    {
+                        <td>&nbsp;</td>
+                    }
+                    else
+                    {
+                        <td>@(requestModel.Approver1Obj.CreatedOn)</td>
+                    }
+
+                    <td>@(requestModel.Approver2Obj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.Approver3Obj.ApproverName)</td>
+                    <td>@(requestModel.Approver3Obj.DomainId)</td>
+                    <td>@(requestModel.Approver3Obj.Status)</td>
+                    <td>@(requestModel.Approver3Obj.Remarks)</td>
+                    @if (requestModel.CallType == EnumCls.CallType.L4 && requestModel.Approver3Obj.CreatedOn == null)
+                    {
+                        <td>&nbsp;</td>
+                    }
+                    else
+                    {
+                        <td>@(requestModel.Approver2Obj.CreatedOn)</td>
+                    }
+
+                    <td>@(requestModel.Approver3Obj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.Approver4Obj.ApproverName)</td>
+                    <td>@(requestModel.Approver4Obj.DomainId)</td>
+                    <td>@(requestModel.Approver4Obj.Status)</td>
+                    <td>@(requestModel.Approver4Obj.Remarks)</td>
+                    <td>@(requestModel.Approver3Obj.CreatedOn)</td>
+                    <td>@(requestModel.Approver4Obj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.Approver5Obj.ApproverName)</td>
+                    <td>@(requestModel.Approver5Obj.DomainId)</td>
+                    <td>@(requestModel.Approver5Obj.Status)</td>
+                    <td>@(requestModel.Approver5Obj.Remarks)</td>
+                    @if (requestModel.CallType == EnumCls.CallType.L3)
+                    {
+                        <td>@(requestModel.Approver4Obj.CreatedOn)</td>
+                    }
+                    else
+                    {
+                        <td>&nbsp;</td>
+                    }
+                    <td>@(requestModel.Approver5Obj.CreatedOn)</td>
+
+
+                    <td>@(requestModel.SMEDataobj.ApproverName)</td>
+                    <td>@(requestModel.SMEDataobj.DomainId)</td>
+                    <td>@(requestModel.SMEDataobj.Status)</td>
+                    <td>@(requestModel.SMEDataobj.Remarks)</td>
+
+                    @if (requestModel.CallType == EnumCls.CallType.L1)
+                    {
+                        <td>@(requestModel.StartDate)</td>
+                    }
+                    else if (requestModel.CallType == EnumCls.CallType.L2)
+                    {
+                        <td>@(requestModel.Approver4Obj.CreatedOn)</td>
+                    }
+                    else if (requestModel.CallType == EnumCls.CallType.L4)
+                    {
+                        if (requestModel.Approver2Obj.CreatedOn != null)
+                        {
+                            <td>@(requestModel.Approver2Obj.CreatedOn)</td>
+                        }
+                        else if (requestModel.Approver1Obj.CreatedOn != null)
+                        {
+                            <td>@(requestModel.Approver1Obj.CreatedOn)</td>
+                        }
+                        else if (requestModel.SCMDataobj.CreatedOn != null)
+                        {
+                            <td>@(requestModel.SCMDataobj.CreatedOn)</td>
+                        }
+                        else
+                        {
+                            <td>@(requestModel.StartDate)</td>
+                        }
+                    }
+                    else
+                    {
+                        <td>@(requestModel.Approver5Obj.CreatedOn)</td>
+                    }
+
+
+                    <td>@(requestModel.SMEDataobj.CreatedOn)</td>
+                    <td>@(requestModel.SLA_Timeline)</td>
+                    <td>@(requestModel.SLA_Violation_Status)</td>
+                    <td>@(requestModel.IsReopened)</td>
+                    <td>@(requestModel.StatusName)</td>
+
+                    <td>@(requestModel.CreatedDate)</td>
+                    <td>@(requestModel.StartDate)</td>
+                    <td>@(requestModel.ResolvedDate)</td>
+                    <td>@(requestModel.ExpCloseDate)</td>
+                    <td>@(requestModel.ClosedDate)</td>
+
+                </tr>
+                    }
+                }
+            </tbody>
+        </table><br />
+    </div>
+
+</div>

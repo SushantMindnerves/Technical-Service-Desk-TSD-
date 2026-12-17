@@ -1,0 +1,144 @@
+﻿@using TSD.Models
+@{
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<style>
+    .icon-header {
+        margin: 10px 10px 10px 10px;
+        padding: 5px 5px 5px 5px;
+        /*background: #cdc7c7;*/
+        border-radius: 5px;
+    }
+</style>
+<div class="container-fluid d-flex justify-content-between align-items-center w-100 bodyHeaderPadding">
+    <div>
+        <a id="show-sidebar" @*href="javascript:void(0)"*@>
+            @*<div style="display:inline-table">
+                    <i class="fa fa-bars" style="color: #008ae6; margin-left: 11.5px; font-size: 21px; "></i>
+                    <span id="menuText" style="font-size: 14px; display: block; margin-top: -5px; margin-bottom: 5px; color: #008ae6; font-weight: 600; ">Menu</span>
+                </div>*@
+        </a>
+
+        @*<a>
+                <img height="40" class="icon-header" src="~/Content/images/User_dashboard/dashboard (1).png" alt="Notifications" />
+            </a>
+
+            <a>
+                <img height="40"  class="icon-header"  src="~/Content/images/User_dashboard/data-management.png" alt="Notifications" />
+            </a>
+
+
+            <a>
+                <img height="40"  class="icon-header"  src="~/Content/images/User_dashboard/hand-shake.png" alt="Notifications" />
+            </a>
+
+            <a>
+                <img height="40"  class="icon-header"  src="~/Content/images/User_dashboard/transfer.png" alt="Notifications" />
+            </a>
+
+            <a>
+                <img height="40"  class="icon-header"  src="~/Content/images/User_dashboard/back.png" alt="Notifications" />
+            </a>*@
+
+
+
+
+    </div>
+    <div class="bodyheader-buttons">
+        <span>
+            @*@if (_userInfo.DomainID == "33890" || _userInfo.DomainID.ToLower() == "imran.mindnerves" || _userInfo.DomainID.ToLower() == "kiran.mindnerves" || _userInfo.DomainID == "40849" || _userInfo.DomainID == "36570"|| _userInfo.DomainID == "syeole")
+                {*@
+            <a href="@Url.Action("Index", "KPIChart")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                <i class="fa fa-bar-chart mr-1"></i> KPI Dashboard
+            </a>
+            @*}*@
+
+            <a href="@Url.Action("CreateForm", "Home")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                <i class="fa fa-plus-circle mr-1"></i> Create Request
+            </a>
+
+            <span>
+                <a href="@Url.Action("Index", "Advsearch")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                    <i class="fa fa-search mr-1"></i> Search & Export
+                </a>
+            </span>
+            @if (_userInfo.DomainID == "34726" || _userInfo.DomainID == "Imran.mindnerves" || _userInfo.DomainID == "33976" || _userInfo.DomainID == "38215" || _userInfo.DomainID == "JSANMANN"
+                || _userInfo.DomainID == "40849" || _userInfo.DomainID == "vaswale" || _userInfo.DomainID == "38842" || _userInfo.DomainID == "jwinkelm" || _userInfo.DomainID == "JBROEKEL")
+            {
+                <span>
+                    <a href="@Url.Action("Index", "AdvanceSearchL5")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                        <i class="fa fa-search mr-1"></i> Search & Export For L5
+                    </a>
+                </span>
+            }
+            <span>
+                <a href="@Url.Action("Index", "Transfer")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                    <i class="fa fa-repeat mr-1"></i> Transfer Request
+                </a>
+            </span>
+
+            <span>
+                @if (_userInfo.RoleId == 2)
+                {
+                    <a href="@Url.Action("Index", "SAP")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                        <i class="fa fa-dot-circle-o mr-1"></i> SAP DMS Closure
+                    </a>
+                }
+            </span>
+
+            <span>
+                @*@if (_userInfo.RoleId > 0)
+                    {
+                        <a href="@Url.Action("Index", "Deputy")" class="btn btn-sm border border-white font-weight-bold headerButton" >
+                            <i class="fa fa-handshake-o"></i>&nbsp;Deputy
+                        </a>
+                    }*@
+                <a href="@Url.Action("Index", "Deputy")" class="btn btn-sm border border-white font-weight-bold headerButton">
+                    <i class="fa fa-handshake-o"></i>&nbsp;Deputy
+                </a>
+            </span>
+
+        </span>
+
+        <span>
+            <a id="btn-back" class="btn btn-sm border border-white font-weight-bold headerButton" data-toggle="tooltip" title="Back">
+                <i class="fa fa-arrow-left"></i> Back
+            </a>
+        </span>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    $("#show-sidebar").click(function () {
+        if ($("#sidebar-container").hasClass("d-none")) {
+            $("#sidebar-container").removeClass("d-none");
+        }
+        else {
+            $("#sidebar-container").addClass("d-none");
+        }
+        if ($("#show-sidebar i").hasClass("fa-bars")) {
+            $("#show-sidebar i").removeClass("fa-bars").addClass("fa-times");
+            $("#div-body").addClass("pl-2");
+        } else {
+            $("#show-sidebar i").removeClass("fa-times").addClass("fa-bars");
+            $("#div-body").removeClass("pl-2");
+        }
+    });
+</script>
+
+
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>*@
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+
+
+
+@*<script type="text/javascript">
+        $(document).ready(function () {
+            var user = @Html.Raw(Json.Encode(HttpContext.Current.Session["__userDetails"]));
+            if(!user){
+                window.location.href = '@Url.Action("Index","Auth")';
+            }
+        });
+    </script>*@

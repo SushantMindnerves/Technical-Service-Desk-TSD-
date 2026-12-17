@@ -1,0 +1,83 @@
+﻿@using TSD.Models
+@{
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<nav class="fixed-top container-fluid" style="padding:7px;" id="header-img">
+    <div class="align-items-center row w-100">
+
+        <div class="logo col-sm-2">
+            <a href="#">
+                <img style="margin-top: 5px; margin-left:15px;width:150px;" src="~/Content/images/Suzlon-logo-white-png.png">
+            </a>
+        </div>
+
+        <div class="col-sm-4" style="display: flex; justify-content: right;">
+            @if (ViewContext.RouteData.Values["controller"].ToString() == "Admin" || ViewContext.RouteData.Values["controller"].ToString() == "TransferAdmin" || ViewContext.RouteData.Values["controller"].ToString() == "DeputyAdmin")
+            {
+                <h4><span style="color:white!important; font-weight:bold"> Technical Service Desk (Admin) </span></h4>
+            }
+            else
+            {
+                <h4><span style="color:white!important; font-weight:bold"> Technical Service Desk</span></h4>
+            }
+        </div>
+
+        <div class="col-sm-6" style=" line-height: 1.5;padding-left:0px !important;padding-right:0px !important;">
+            <div class="w-100 text-right">
+                <div>
+
+                    <a id="lnkDashboard" class="header-menu" style="text-decoration: none !important;" href="@Url.Action("Index", "Home")">
+                        <i class="fa fa-home" style="text-decoration: none !important;"></i>&nbsp;Home
+                    </a>
+                    @if (_userInfo.DomainID == "34726" || _userInfo.DomainID == "40849")
+                    {
+                        <a id="lnkDashboard" class="header-menu" style="text-decoration:none !important;" href="@Url.Action("Index","AdminL5")">
+                            <i class="fa fa-user" style="text-decoration: none !important;"></i>&nbsp;Admin L5
+                        </a>
+                    }
+
+
+                    @if (_userInfo.RoleId > 2)
+                    {
+                        <a id="lnkUserGuid" class="header-menu" style="text-decoration: none !important" href="@Url.Action("Index", "Admin")">
+                            <i class="fa fa-user"></i>&nbsp;Admin
+                        </a>
+                    }
+
+                    <a href="https://support.suzlon.com/" target="_blank" style="color:#ffffff;font-size:14px;">
+                        <i class="fa fa-headphones"></i>&nbsp;
+                        <span style="color:#ffffff;font-size:14px;">IT Helpdesk</span>
+                    </a>
+                    &nbsp;
+                    <a id="lnkUserGuid" class="header-menu" style="text-decoration: none !important" href="~/Content/Document/TGPM-OP-011685_Technical Service Desk (TSD) User Guide.pdf" target="_blank">
+                        <i class="fa fa-file-pdf-o" style="text-decoration: none !important; font-weight:600;"></i>&nbsp;<span style="font-weight:600">User Guide</span>
+                    </a>
+
+
+
+                    <a id="lnkLogout" class="header-menu" style="text-decoration: none !important" href="@Url.Action("Index", "Login", new { isDiffUser = true })">
+                        <i class="fa fa-sign-out" style="text-decoration: none !important ;"></i>&nbsp;Logout
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="w-100 text-right">
+                <a class="header-menu">
+                    Welcome :
+                    <span>
+                        <label>@_userInfo.Name</label>
+                    </span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</nav>
+
+
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>*@
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>

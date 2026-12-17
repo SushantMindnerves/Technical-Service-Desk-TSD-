@@ -1,0 +1,222 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model RequestDeputy
+@{
+    ViewBag.Title = "Assign Deputy";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="mb-5">
+    <!-- Create Form Card Start -->
+    <div class="card" id="formCard">
+
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Assign Deputy</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("SubmitDeputyRequest", "Deputy", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                <div class="row">
+                    <p style="font-size:11px;margin-left:15px;font-weight:600;">Note : Before assigning, please align with your deputy.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            @*<i class="fa fa-user"></i> @Html.Label("Deputy : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                                @Html.DropDownListFor(m => m.DeputyDomainId, (IEnumerable<SelectListItem>)TempData["SelectListItem"], "--Select Deputy--", new { @class = "form-control", @placeholder = "Select Deputy" })*@
+                            @Html.Label("Search Deputy") <label class="MandatoryAsterick">*</label>
+                            @Html.TextBoxFor(m => m.DeputyName, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                            @Html.HiddenFor(m => m.DeputyDomainId)
+                            @Html.HiddenFor(m => m.Id)
+                            @Html.HiddenFor(m => m.DeputyMail)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="FromDate">From Date</label><label class="MandatoryAsterick">&nbsp; *</label>
+                            <div class="input-group">
+                                @Html.TextBoxFor(m => m.FromDate, new { @class = "form-control", @placeholder = "Select From Date", @readonly = "true" })
+                                <label class="input-group-addon" for="FromDate">
+                                    <span class="fa fa-calendar"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <label for="ToDate">To Date</label><label class="MandatoryAsterick">&nbsp; *</label>
+                            <div class="input-group">
+                                @Html.TextBoxFor(m => m.ToDate, new { @class = "form-control", @placeholder = "Select To Date", @readonly = "true" })
+                                <label class="input-group-addon" for="ToDate">
+                                    <span class="fa fa-calendar"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                if (Model.Id == 0 || ViewBag.isUpdateClick)
+                {
+
+
+                    <div class="row">
+                        <div style="display:flex;left: 35px;margin-left:20px;">
+                            <div style="margin-bottom:35px;">
+                                <div style="display: flex; right: 35px; position: absolute">
+                                    
+                                    <span>
+                                        <button id="btnSubmit" class="btn btn-right btn-block btn-success" data-toggle="tooltip" title="Back" style="width: 110px;">
+                                            <i class="fa fa-paper-plane"></i>  Submit
+                                        </button>
+                                    </span>
+
+                                    @if (Model.Id <= 0)
+                                    {
+                                        <span style="margin-left:15px !important;">
+                                            <button type="reset" href="javascript:void(0)" id="btnReset" style="width: 110px;" class="btn btn-right btn-block btn-info"><i class="fa fa-recycle"></i>  Reset</button>
+                                        </span>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            <br />
+
+        </div>
+    </div>
+
+
+</div>
+<script type="text/javascript">
+	$(".loader").fadeOut("slow");
+
+	var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+    var _deputyList = @Html.Raw(Json.Encode(ViewBag.Deputylist));
+
+    $(document).ready(function () {
+
+        $("#FromDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            minDate: 0,
+            onSelect: function (selected) {
+                var dt = new Date(selected);
+                dt.setDate(dt.getDate());
+                $("#ToDate").datepicker("option", "minDate", dt);
+            }
+        });
+
+        $("#ToDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            minDate: 1,
+            onSelect: function (selected) {
+                var dt = new Date(selected);
+                dt.setDate(dt.getDate());
+                $("#FromDate").datepicker("option", "maxDate", dt);
+            }
+        });
+
+        $("#btn-back").attr("href", '@Url.Action("Index", "Deputy")');
+
+      //  PopulateDropDown("#DeputyDomainId", _deputyList)
+
+        if (location.href.includes('?')) {
+            history.pushState({}, null, location.href.split('?')[0]);
+        }
+
+        $("#DeputyName").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails" , "Deputy")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#DeputyDomainId").val(ui.item.value); // Hidden field setting value
+                $("#DeputyMail").val(ui.item.email); // Hidden field setting value
+                return false;
+            },
+        });
+
+    });
+
+
+
+
+    $("#form").submit(function (e) {
+
+        var _DeputyDomainId = $("#DeputyDomainId").val();
+        if (_DeputyDomainId == null || _DeputyDomainId == "") {
+            toastr.warning("Please select Deputy", "Warning");
+            return false;
+        }
+
+        var _FromDate = $("#FromDate").val();
+        if (_FromDate == null || _FromDate == "") {
+            toastr.warning("Please select from date", "Warning");
+            return false;
+        }
+
+        var _ToDate = $("#ToDate").val();
+        if (_ToDate == null || _ToDate == "") {
+            toastr.warning("Please select to date", "Warning");
+            return false;
+        }
+
+        if (new Date(_FromDate) > new Date(_ToDate)) {
+            toastr.warning("'To Date' should be greater than 'From Date'", "Warning");
+            return false;
+        }
+
+        $(".loader").fadeIn();
+
+    });
+
+</script>
+

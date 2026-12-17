@@ -1,0 +1,80 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model IEnumerable<RequestTicketModel>
+
+@{
+    ViewBag.Title = "Home";
+}
+<style>
+
+    th {
+        text-align: center;
+    }
+
+    .centertd {
+        text-align: center;
+    }
+
+</style>
+
+
+<div id="lstMyTask">  
+    <div>
+        <table id="tblMyTask" class="tblApproval display no-footer" cellspacing="0" border="1" style="width: 100%;" role="grid">
+            <thead>
+               
+                <tr class="text-center">
+                    <th>Ticket No.</th>
+                    <th>Requestor Name</th>
+                    <th>Assignee/Approver Name</th>
+                    <th>RequestType</th>
+                    <th>Category</th>
+                    <th>WTG Model</th>
+                    <th>Call Type</th>
+                    <th>Description</th>
+                    <th>Remark</th>
+                    <th>Created Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                @if (ViewBag.listRequest != null)
+                {
+                    foreach (var requestModel in ViewBag.listRequest)
+                    {                        
+                        <tr>
+                            <td class="text-center">@(requestModel.TiketId)</td>
+                            <td>@Utility.UppercaseFirstEach(requestModel.RequesterName)</td>
+                            <td>@Utility.UppercaseFirstEach(requestModel.Assignee + "(" + requestModel.AssigneeDomainId+")")</td>
+                            <td>@(requestModel.RequestType)</td>
+                            <td>@(requestModel.Category)</td>
+                            <td>@(requestModel.WTGModel)</td>
+                            <td>@(requestModel.CallType)</td>
+                            <td>@(requestModel.RequestDiscription)</td>
+                            <td>@(requestModel.AssigneeRemark1)</td>
+                            <td>@(requestModel.CreatedDate)</td>
+                            <td>@(requestModel.StatusName)</td>
+                            <td class="centertd">
+                                <a href="@Url.Action("DisplayRequest", "Advsearch", new { TicketId = requestModel.TiketId })" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="View"><i class="fa fa-eye"></i> </a>
+                            </td>
+                        </tr>
+
+                    }
+                }
+            </tbody>
+        </table>
+        <br />
+    </div>
+
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+    });
+</script>

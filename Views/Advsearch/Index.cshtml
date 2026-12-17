@@ -1,0 +1,292 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model AdvSearchModel
+@{
+    ViewBag.Title = "Advance Search";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="mb-5">
+    <!-- Create Form Card Start -->
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Search & Export</span>
+                </div>
+            </div>  
+        </div>
+        <div class="card-body">
+            <div class="row">
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-book"></i> @Html.Label("Ticket No :")
+                        @Html.TextBoxFor(m => m.TicketId, string.Empty, new { @class = "form-control", @placeholder = "Ticket No." })
+
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user-circle-o"></i> @Html.Label("Requestor:")
+                        @Html.TextBoxFor(m => m.Requestor, string.Empty, new { @class = "form-control", @placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-user-circle-o"></i> @Html.Label("Assignee/Approver:")
+                        @Html.TextBoxFor(m => m.Assignee, string.Empty, new { @class = "form-control", @placeholder = "Search by Name or Email or Domain Id" })
+                    </div>
+                </div>              
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-calendar"></i>
+                        <label for="FromDate">From Date</label>
+                        <div class="input-group">
+                            @Html.TextBoxFor(m => m.FromDate, "0:MMM/yyyy", new { @class = "form-control", @placeholder = "Select From Date", @readonly = "true" })
+                            <label class="input-group-addon" for="FromDate">
+                                <span class="fa fa-calendar"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-calendar"></i>
+                        <label for="ToDate">To Date</label>
+                        <div class="input-group">
+                            @Html.TextBoxFor(m => m.ToDate, "0:MMM/yyyy", new { @class = "form-control", @placeholder = "Select To Date", @readonly = "true" })
+                            <label class="input-group-addon" for="ToDate">
+                                <span class="fa fa-calendar"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa  fa-tag"></i> @Html.Label("Keyword Search :")
+                        @Html.TextBoxFor(m => m.KeyWord, string.Empty, new { @class = "form-control", @placeholder = "Enter any Keyword" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-rocket"></i> @Html.Label("Request Type :")
+                        @Html.TextBoxFor(m => m.RequestType, string.Empty, new { @class = "form-control", @placeholder = "Enter any Request Type" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group" id="categoryDiv">
+                        <i class="fa fa-group"></i> @Html.Label("Category :")
+                        @*@Html.DropDownListFor(m => m.Category, new SelectList(ViewBag.CategoryList), new { @class = "form-control", onchange = "Categorychanged()" })*@
+                        @Html.TextBoxFor(m => m.Category, string.Empty, new { @class = "form-control", @placeholder = "Enter any Category" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa  fa-cog"></i> @Html.Label("Assembly :")
+                        @*@Html.DropDownListFor(m => m.AssemblyMain, new SelectList(ViewBag.AssemblyList), new { @class = "form-control", onchange = "Assemblychanged()" })*@
+                        @Html.TextBoxFor(m => m.AssemblyMain, string.Empty, new { @class = "form-control", @placeholder = "Enter any Assembly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa  fa-cogs"></i> @Html.Label("Sub Assembly :")
+                        @*@Html.DropDownListFor(m => m.SubAssembly, new SelectList(ViewBag.SubAssemblyList), new { @class = "form-control", onchange = "SubAssemblychanged()" })*@
+                        @Html.TextBoxFor(m => m.SubAssembly, string.Empty, new { @class = "form-control", @placeholder = "Enter any Sub Assembly" })
+                    </div>
+                </div>
+
+                <div class="col-sm-3">
+                    <div class="form-group">
+                        <i class="fa fa-podcast "></i> @Html.Label("WTG Model :")
+                        @*@Html.DropDownListFor(m => m.WTGModel, new SelectList(ViewBag.WTGModelList), new { @class = "form-control", onchange = "WTGModelchanged()" })*@
+                        @Html.TextBoxFor(m => m.WTGModel, string.Empty, new { @class = "form-control", @placeholder = "Enter any WTG Model" })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="w-100">
+
+                <div style="display:flex;justify-content:end;bottom: 15px;left: 35px;margin-left:20px;">
+                    <span>
+                        <a id="btnSubmit" href="javascript:searchClicked()" class="btn btn-sm border border-white font-weight-bold headerButton" data-toggle="tooltip" title="Back">
+                            Search
+                        </a>
+                    </span>
+                    <span style="margin-left:15px !important;">
+                        <a id="btn-back" class="btn btn-sm border border-white font-weight-bold headerButton" data-toggle="tooltip" href="javascript:ExportClicked();" title="Back" download>
+                            Export
+                        </a>
+                    </span>
+                </div>
+            </div>
+
+            <br />
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="heading">Search Result</span>
+
+                    </div>
+                </div>
+                <div class="card-body table-responsive">
+
+                    <br />
+                    <div id="lstMySearchResult">
+                        @Html.Partial("PartialADVsearchTable", new List<RequestTicketModel>())
+                    </div>
+
+                    <br />
+                    <div id="lstMyExportResult" style="display:none">
+                        @Html.Partial("PartialAdvExportTable", new List<RequestTicketModelForExport>())
+                    </div>
+
+
+                </div>
+            </div>
+            <br />
+        </div>
+    </div>
+
+
+</div>
+<script type="text/javascript">
+	$(".loader").fadeOut("slow");
+
+	var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+    $(document).ready(function () {
+
+        $("#FromDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            maxDate: 0
+        });
+
+        $("#ToDate").datepicker({
+            dateFormat: 'dd-M-yy',
+            changeYear: true,
+            changeMonth: true,
+            maxDate: 0
+        });
+
+        $("#btn-back").attr("href", '@Url.Action("Index", "Home")');
+    });
+
+
+
+    function searchClicked() {
+        var TicketId = $("#TicketId").val();       
+        var Requestor = $("#Requestor").val();
+        var Assignee = $("#Assignee").val();
+        var keyword = $("#KeyWord").val();
+        var fromDate = $("#FromDate").val();
+        var toDate = $("#ToDate").val();
+        var RequestType = $("#RequestType").val();
+        var Category = $("#Category").val();
+        var AssemblyMain = $("#AssemblyMain").val();
+        var SubAssembly = $("#SubAssembly").val();
+        var WTGModel = $("#WTGModel").val();
+        $.ajax({
+                json: 'Get',
+                url: "@Url.Action("SearchClick", "Advsearch")",
+                datatype: "json",
+                data: { TicketId, Requestor, Assignee, keyword, fromDate, toDate, RequestType, Category, AssemblyMain, SubAssembly, WTGModel },
+                async: true,
+                success: function (data) {
+                    $("#lstMySearchResult").html(data);
+                }
+        });
+    }
+
+
+      function ExportClicked() {
+          var TicketId = $("#TicketId").val();
+          var Requestor = $("#Requestor").val();
+          var Assignee = $("#Assignee").val();
+          var keyword = $("#KeyWord").val();
+          var fromDate = $("#FromDate").val();
+          var toDate = $("#ToDate").val();
+          var RequestType = $("#RequestType").val();
+          var Category = $("#Category").val();
+          var AssemblyMain = $("#AssemblyMain").val();
+          var SubAssembly = $("#SubAssembly").val();
+          var WTGModel = $("#WTGModel").val();
+
+        $.ajax({
+                json: 'Get',
+                url: "@Url.Action("ExportClick", "Advsearch")",
+                datatype: "json",
+                data: { TicketId,Requestor, Assignee, keyword, fromDate, toDate, RequestType, Category, AssemblyMain, SubAssembly, WTGModel },
+                async: true,
+            success: function (data) {
+                
+                    $("#lstMyExportResult").html(data);
+                    fnExcelReport();
+                }
+        });
+    }
+
+    function DownloadExcel() {
+        var TicketId = $("#TicketId").val();
+        var Requestor = $("#Requestor").val();
+        var Assignee = $("#Assignee").val();
+        var keyword = $("#KeyWord").val();
+        var fromDate = $("#FromDate").val();
+        var toDate = $("#ToDate").val();
+        var RequestType = $("#RequestType").val();
+        var Category = $("#Category").val();
+        var AssemblyMain = $("#AssemblyMain").val();
+        var SubAssembly = $("#SubAssembly").val();
+        var WTGModel = $("#WTGModel").val();
+
+        $.ajax({
+                json: 'Get',
+                url: "@Url.Action("DownloadExcel", "Advsearch")",
+                datatype: "json",
+                data: { TicketId,Requestor, Assignee, keyword, fromDate, toDate, RequestType, Category, AssemblyMain, SubAssembly, WTGModel },
+                async: true,
+                success: function (data) {
+                   // $("#lstMySearchResult").html(data);
+                }
+        });
+    }
+
+
+    function fnExcelReport() {
+        var table_div;
+        var a = document.createElement('a');        
+
+        table_div = document.getElementById('tblExport');
+        a.download = "TSDReport" + new Date().toLocaleString();
+
+        var blobData = new Blob(['\ufeff' + table_div.outerHTML], { type: 'application/vnd.ms-excel' });
+        var url = window.URL.createObjectURL(blobData);
+
+        a.href = url;
+        a.click();
+    }
+
+</script>
+

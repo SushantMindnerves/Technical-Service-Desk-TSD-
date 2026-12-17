@@ -1,0 +1,88 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model IEnumerable<HOD_HOSMaster>
+@{
+    ViewBag.Title = "Index";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    
+    th {
+        text-align: center;
+    }
+
+    .centertd {
+        text-align: center;
+    }
+
+</style>
+
+<div class="card mb-5">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="heading" style="margin-top:-10px;">HOD - HOS</span>
+            <div style="margin-top:-5px;">
+                <span>
+                    <a href="@Url.Action("Create_HOD_HOS", "AdminL5")" class="btn btn-sm bg-white border border-white font-weight-bold" style="color: #03709d; ">
+                        <i class="fa fa-plus-circle mr-1"></i> Add HOD - HOS
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <div>
+            <table id="tblMyTask" class="tblApproval display no-footer" cellspacing="0" border="1" style="width: 100%;" role="grid">
+                
+                <thead>
+                    <tr class="text-center">
+                        <th>SME Name</th>
+                        <th>SME DomainId</th>
+                        <th>Department</th>
+                        <th>HOD Name</th>
+                        <th>HOD DomainId</th>
+                        <th>HOS Name</th>
+                        <th>HOS DomainId</th>
+                        <th>Action</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Utility.UppercaseFirstEach(item.SMEName)</td>
+                            <td>@Utility.UppercaseFirstEach(item.SMEDomainId)</td>
+                            <td>@(item.Department)</td>
+                            <td>@(item.HODName)</td>
+                            <td>@(item.HODDomainId)</td>
+                            <td>@(item.HOSName)</td>
+                            <td>@(item.HOSDomainId)</td>
+                            <td class="centertd">
+                                <a href="@Url.Action("Create_HOD_HOS", "AdminL5", new { DomainId = item.SMEDomainId })" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="Edit"><i class="fa fa-edit"></i> </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+            <br />
+        </div>
+
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#btn-back").attr("href", '@Url.Action("Index", "AdminL5")');
+
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'asc']]
+        });
+    });
+</script>

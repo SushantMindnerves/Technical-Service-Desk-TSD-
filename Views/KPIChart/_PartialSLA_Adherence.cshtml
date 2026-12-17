@@ -1,0 +1,380 @@
+﻿@*@using System.Web.Optimization;
+    @using TSD.Models;
+
+    @{
+        ViewBag.Title = "_PartialSLA_Adherence";
+    }
+
+    @model List<TSD.Models.SLA_AdherenceModel>
+    <style>
+        .chart-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        #slaAdherenceChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+    </style>
+
+    <div class="chart-wrapper">
+        <canvas id="slaAdherenceChart"></canvas>
+    </div>
+
+    <script type="text/javascript">
+        const ctx1 = document.getElementById('slaAdherenceChart').getContext('2d');
+
+        const labels = @Html.Raw(Json.Encode(Model.Select(m => m.Month)));
+        const openSLAMetData = @Html.Raw(Json.Encode(Model.Select(m => m.OpenRequests)));
+        const openSLANotMetData = @Html.Raw(Json.Encode(Model.Select(m => m.OpenRequestsSLANotMeet)));
+
+        const slaMetData = @Html.Raw(Json.Encode(Model.Select(m => m.SLAMeetsTickets)));
+        const slaNotMetData = @Html.Raw(Json.Encode(Model.Select(m => m.SLANotMeetsTickets)));
+        const targetData = @Html.Raw(Json.Encode(Model.Select(m => m.Target)));
+        const monthlyPerformanceData = @Html.Raw(Json.Encode(Model.Select(m => m.MonthlyPerforamce)));
+
+        const chartData = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Open - SLA Met',
+                    data: openSLAMetData,
+                    backgroundColor: '#FFFF00',
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'Open - SLA Not Met',
+                    data: openSLANotMetData,
+                    backgroundColor: '#FFD700',
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'Cumulative Resolved - SLA Met',
+                    data: slaMetData,
+                    backgroundColor: '#2F9E4F', // Light Green
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'Cumulative Resolved - SLA Not Met',
+                    data: slaNotMetData,
+                    backgroundColor: '#FF0000', // Red
+                    stack: 'Stack 0',
+                    order: 2,
+                    yAxisID: 'y-axis-right'
+                },
+                {
+                    label: 'SLA Trend (YTD wise %)',
+                    data: monthlyPerformanceData,
+                    type: 'line',
+                    borderColor: '#4da5ee', // Blue
+                    backgroundColor: '#4da5ee',
+                    borderWidth: 2,
+                    fill: false,
+                    yAxisID: 'y-axis-left',
+                    pointRadius: 1,
+                    pointBackgroundColor: '#4da5ee',
+                    order: 1
+                },
+                {
+                    label: 'Target (%)',
+                    data: targetData,
+                    type: 'line',
+                    borderColor: '#BAB8B8',
+                    backgroundColor: '#BAB8B8',
+                    borderWidth: 2,
+                    fill: false,
+                    yAxisID: 'y-axis-left',
+                    pointRadius: 1,
+                    pointBackgroundColor: '#BAB8B8',
+                    order: 1
+                }
+            ]
+        };
+
+        function getStepSize(max, divisions = 5) {
+            const rawStep = Math.ceil(max / divisions);
+            if (rawStep <= 50) return 50;
+            if (rawStep <= 100) return 100;
+            return Math.ceil(rawStep / 100) * 100;
+        }
+        const maxTotal1 = Math.max(...openSLANotMetData, ...openSLAMetData,...openSLANotMetData, ...slaMetData, ...slaNotMetData);
+        const dynamicStepSize1 = getStepSize(maxTotal1);
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'SLA Adherence YTD',
+                    font: {
+                        size: 18,
+                        weight: 'bold'
+                    },
+                    padding: {
+                        top: 10,
+                        bottom: 20
+                    }
+                },
+                datalabels: {
+                    display: true,
+                    font: {
+                        weight: 'bold'
+                    },
+                    color: '#000',
+                    formatter: function (value, context) {
+                        if (context.dataset.type !== 'line') {
+                            return value > 0 ? value : '';
+                        }
+                        return '';
+                    },
+                    clip: false
+                }
+            },
+            layout: {
+                padding: {
+                    top: 20,
+                    left: 20,
+                    right: 20,
+                    bottom: 20
+                }
+            },
+            scales: {
+                'y-axis-left': {
+                    type: 'linear',
+                    position: 'right',
+                    beginAtZero: true,
+                    max: 100, // Limit to 100%
+                    title: {
+                        display: true,
+                        text: '% of SLA adherence'
+                    },
+                    ticks: {
+                        callback: function (value) {
+                            return value + '%';
+                        }
+                    },
+                    grid: {
+                        drawOnChartArea: false
+                    }
+                },
+                'y-axis-right': {
+                    type: 'linear',
+                    position: 'left',
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'No of Request '
+                    },
+                    ticks: {
+                        stepSize: dynamicStepSize1
+                    },
+                    stacked: true
+                }
+            }
+        };
+
+        new Chart(ctx1, {
+            type: 'bar',
+            data: chartData,
+            options: chartOptions,
+            plugins: [ChartDataLabels]
+        });
+    </script>*@
+
+@using System.Web.Optimization;
+@using TSD.Models;
+
+@{
+    ViewBag.Title = "_PartialSLA_Adherence";
+}
+
+@model List<TSD.Models.SLA_AdherenceModel>
+<style>
+    .chart-wrapper {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    #slaAdherenceChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+
+<div class="chart-wrapper">
+    <canvas id="slaAdherenceChart"></canvas>
+</div>
+
+<script type="text/javascript">
+(function() {
+    const ctx1 = document.getElementById('slaAdherenceChart').getContext('2d');
+
+    const labels = @Html.Raw(Json.Encode(Model.Select(m => m.Month)));
+
+    const slaMetData = @Html.Raw(Json.Encode(Model.Select(m => m.SLAMeetsTickets)));
+    const slaNotMetData = @Html.Raw(Json.Encode(Model.Select(m => m.SLANotMeetsTickets)));
+    const targetData = @Html.Raw(Json.Encode(Model.Select(m => m.Target)));
+    const monthlyPerformanceData = @Html.Raw(Json.Encode(Model.Select(m => m.MonthlyPerforamce)));
+
+    const chartData = {
+        labels: labels,
+        datasets: [
+            {
+                label: 'Cumulative Resolved - SLA Met',
+                data: slaMetData,
+                backgroundColor: '#2F9E4F', // Light Green
+                stack: 'Stack 0',
+                order: 2,
+                yAxisID: 'y-axis-right'
+            },
+            {
+                label: 'Cumulative Resolved - SLA Not Met',
+                data: slaNotMetData,
+                backgroundColor: '#FF0000', // Red
+                stack: 'Stack 0',
+                order: 2,
+                yAxisID: 'y-axis-right'
+            },
+            {
+                label: 'SLA Trend (YTD wise %)',
+                data: monthlyPerformanceData,
+                type: 'line',
+                borderColor: '#4da5ee', // Blue
+                backgroundColor: '#4da5ee',
+                borderWidth: 2,
+                fill: false,
+                yAxisID: 'y-axis-left',
+                pointRadius: 1,
+                pointBackgroundColor: '#4da5ee',
+                order: 1
+            },
+            {
+                label: 'Target (%)',
+                data: targetData,
+                type: 'line',
+                borderColor: '#BAB8B8',
+                backgroundColor: '#BAB8B8',
+                borderWidth: 2,
+                fill: false,
+                yAxisID: 'y-axis-left',
+                pointRadius: 1,
+                pointBackgroundColor: '#BAB8B8',
+                order: 1
+            }
+        ]
+    };
+
+    function getStepSize(max, divisions = 5) {
+        const rawStep = Math.ceil(max / divisions);
+        if (rawStep <= 50) return 50;
+        if (rawStep <= 100) return 100;
+        return Math.ceil(rawStep / 100) * 100;
+    }
+
+    const maxTotal1 = Math.max(...slaMetData, ...slaNotMetData);
+    const dynamicStepSize1 = getStepSize(maxTotal1);
+
+    const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            title: {
+                display: true,
+                text: 'SLA Adherence (YTD)',
+                font: {
+                    size: 18,
+                    weight: 'bold'
+                },
+                padding: {
+                    top: 10,
+                    bottom: 20
+                }
+            },
+            datalabels: {
+                display: true,
+                font: {
+                    weight: 'bold'
+                },
+                color: '#000',
+                formatter: function (value, context) {
+                    if (context.dataset.type !== 'line') {
+                        return value > 0 ? value : '';
+                    }
+                    return '';
+                },
+                clip: false
+            }
+        },
+        layout: {
+            padding: {
+                top: 20,
+                left: 20,
+                right: 20,
+                bottom: 20
+            }
+        },
+        scales: {
+            'y-axis-left': {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                max: 100, // Limit to 100%
+                title: {
+                    display: true,
+                    text: '% of SLA adherence'
+                },
+                ticks: {
+                    callback: function (value) {
+                        return value + '%';
+                    }
+                },
+                grid: {
+                    drawOnChartArea: false
+                }
+            },
+            'y-axis-right': {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                title: {
+                    display: true,
+                    text: 'No of Request '
+                },
+                ticks: {
+                    stepSize: dynamicStepSize1
+                },
+                stacked: true
+            }
+        }
+    };
+
+    new Chart(ctx1, {
+        type: 'bar',
+        data: chartData,
+        options: chartOptions,
+        plugins: [ChartDataLabels]
+    });
+})();
+</script>

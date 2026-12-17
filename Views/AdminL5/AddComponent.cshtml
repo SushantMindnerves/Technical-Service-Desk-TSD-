@@ -1,0 +1,328 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model AssigneeMaster
+@{
+    ViewBag.Title = "Add Node";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    label.switch {
+        margin-bottom: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 15px;
+            width: 15px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider,
+    input[type="checkbox"]:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:focus + input[type="hidden"] + .slider,
+    input[type="checkbox"]:focus + .slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    /* include generated hidden field here */
+    input[type="checkbox"]:checked + input[type="hidden"] + .slider:before,
+    input[type="checkbox"]:checked + .slider:before {
+        trans: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+    /*.ui-widget {
+        font-size: 0.7em !important;
+    }*/
+
+    .bold-text {
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    input[type='file'] {
+        color: rgba(0, 0, 0, 0)
+    }
+
+    .reminder-color {
+        background: #ffd800;
+    }
+
+    .escalation-color {
+        background: #ffd800;
+    }
+
+    .blink {
+        animation: blink 2s steps(5, start) infinite;
+        -webkit-animation: blink 1s steps(5, start) infinite;
+    }
+
+    @@keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    @@-webkit-keyframes blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    .ui-dialog .ui-dialog-titlebar {
+        background: #0884b8;
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+        color: #fff !important;
+    }
+
+    .ui-dialog .ui-dialog-buttonpane button {
+        background: #0884b8;
+        color: #fff !important;
+        border: #fff !important;
+    }
+
+    .ui-widget.ui-widget-content {
+        border: 1px solid #0884b8;
+    }
+</style>
+
+<div class="mb-5">
+
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Add Component</span>
+                </div>
+            </div>
+        </div>
+        <div class=" card-body">
+            <div class="panel-body table-responsive">
+                <table id="Component_table" class="table table-striped table-bordered nowrap" width="100%">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Component Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Componentlist != null)
+                        {
+                            foreach (var item in ViewBag.Componentlist)
+                            {
+                                <tr>
+                                    <td class="Id" style="text-align:center;">
+                                        <span>  @item.Id</span>
+                                        <input type="text" value="@item.Id" style="display:none" class="search_IO input_box_table" />
+                                    </td>
+                                    <td class="ComponentName" style="text-align:center;">
+                                        <span> @item.ComponentName</span>
+                                        <input type="text" value="@item.ComponentName" style="display:none" class="search_IO input_box_table" />
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-sm btn-info Edit" data-toggle="tooltip" title="Edit" style="margin-left:20px;" href="javascript:;"><i class="fa fa-edit"></i></a>
+                                        <a id="btnUpdate" class="btn btn-sm btn-info  Update" title="Update" href="javascript:;" style="display:none; margin-left:20px;"><i class="fa fa-refresh"></i></a>
+                                        <a class=" btn btn-sm btn-info Cancel" title="Cancel" href="javascript:;" style="display:none ;margin-left:20px;"><i class="fa fa-trash"></i></a>
+                                        <a class="btn btn-sm btn-info Delete" data-toggle="tooltip" title="Delete" style="margin-left:20px;" href="javascript:;"><i class="fa fa-trash"></i></a>
+
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>
+                                <input type="text" class="input_box_table" id="txtid" placeholder="Enter  Id" style="width: 410px;" disabled />
+                            </td>
+
+                            <td>
+                                <input type="text" class="input_box_table" id="txtcomponentname" placeholder="Enter ComponentName Name" style="width: 410px;" />
+                            </td>
+                            <td style="text-align:center;"><input class="btn btn-sm btn-success" type="button" id="btnAdd" value="Add" /></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+        </div>
+
+
+
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(".loader").fadeOut("slow");
+    var model = @Html.Raw(Json.Encode(Model));
+    var _user = @Html.Raw(Json.Encode(_userInfo));
+
+
+    $(document).ready(function () {
+        $("#btn-back").attr("href", '@Url.Action("Index", "Admin")');
+
+        $('#Component_table').DataTable({
+            //"aaSorting": [[1, "desc"]]
+        });
+
+        $("body").on("click", "#btnAdd", function () {
+            
+            var txtcomponentname = $("#txtcomponentname");
+
+
+            ////Get the reference of the Table's TBODY element.
+
+            if (!txtcomponentname.val()) {
+                toastr.warning("Please enter component name", "Technical Service Desk");
+                return false;
+            }
+
+            SubmitComponentDetails(0, txtcomponentname.val());
+            txtcomponentname.val("");
+
+        });
+
+           $("body").on("click", "#Component_table .Edit", function () {
+    var row = $(this).closest("tr");
+    $("td", row).each(function () {
+        if ($(this).find("input").length > 0) {
+            $(this).find("input").show();
+            $(this).find("span").hide();
+        }
+    });
+    row.find(".Update").show();
+    row.find(".Cancel").show();
+    row.find(".Delete").hide();
+    $(this).hide();
+
+});
+
+//Update event handler.
+   $("body").on("click", "#Component_table .Update", function () {
+    var row = $(this).closest("tr");
+    console.log("ssss", row.val())
+    $("td", row).each(function () {
+        if ($(this).find("input").length > 0) {
+            var span = $(this).find("span");
+            var input = $(this).find("input");
+            span.html(input.val());
+            span.show();
+            input.hide();
+        }
+    });
+    row.find(".Edit").show();
+    row.find(".Delete").show();
+    row.find(".Cancel").hide();
+    $(this).hide();
+
+    var Id = row.find(".Id").find("span").html();
+       var txtcomponentname = row.find(".ComponentName").find("span").html();
+       SubmitComponentDetails(Id, txtcomponentname,);
+});
+
+
+        function SubmitComponentDetails(_id, _ComponentName) {
+            $.ajax({
+                type: 'POST', // Corrected from 'json' to 'POST'
+                url: "@Url.Action("AddNewComponent", "AdminL5")",
+                datatype: "json",
+                data: { Id: _id, ComponentName: _ComponentName }, // Check if Id is correctly handled
+                async: false,
+                success: function (data) {
+                    var msg = data.Msg;
+                    var IsSuccess = data.IsSuccess;
+
+                    if (IsSuccess) {
+                        toastr.success(msg, "Technical Service Desk");
+                        window.location.href = "@Url.Action("AddComponent", "AdminL5")";
+                    } else {
+                        toastr.warning(msg, "Technical Service Desk");
+                    }
+                }
+            });
+        }
+    });
+
+        //Delete event handler.
+    $("body").on("click", "#Component_table .Delete", function () {
+        
+        if (confirm("Do you want to delete this record?")) {
+            
+            var row = $(this).closest("tr");
+            var Id = row.find("span").html();
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("DeleteComponent", "AdminL5")",
+                datatype: "json",
+                data: { Id: Id, },
+                async: false,
+                success: function (data) {
+                    var msg = data.Msg;
+                    var IsSuccess = data.IsSuccess;
+
+                    if (IsSuccess) {
+                        toastr.success(msg, "Technical Service Desk");
+                        window.location.href = "@Url.Action("AddComponent", "AdminL5")";
+                    } else {
+                        toastr.warning(msg, "Technical Service Desk");
+                    }
+                  //  GetAllCompnies();
+                }
+
+            });
+        }
+    });
+
+     //Edit event handler.
+
+
+
+
+</script>

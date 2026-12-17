@@ -1,0 +1,122 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+ 
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Service Desk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/css/bootstrap.min.css" integrity="sha512-oc9+XSs1H243/FRN9Rw62Fn8EtxjEYWHXRvjS43YtueEewbS6ObfXcJNyohjHqVKFPoXXUxwc+q1K7Dee6vv9g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" integrity="sha512-aOG0c6nPNzGk+5zjwyJaoRUgCdOrfSDhmMID2u4+OIslr0GjpLKo7Xm0Ao3xmpM4T8AmIouRkqwj1nrdVsLKEQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/jq-2.2.4/dt-1.10.13/fc-3.2.2/fh-3.1.2/r-2.1.0/sc-1.4.2/datatables.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.3/toastr.min.css" integrity="sha512-6S2HWzVFxruDlZxI3sXOZZ4/eJ8AcxkQH1+JjSe/ONCEqR9L4Ysq5JdT5ipqtzU7WHalNwzwBv+iE51gNHJNqQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/Content/custom-styles.css" />
+
+</head>
+
+
+
+<body class="container-fluid p-0">
+    <div class="loader"></div>
+    <div class="row">
+        @Html.Partial("_Header")
+    </div>
+    <div class="container-fluid pl-2">
+
+        @if (ViewContext.RouteData.Values["controller"].ToString() == "Admin" || ViewContext.RouteData.Values["controller"].ToString() == "TransferAdmin" || ViewContext.RouteData.Values["controller"].ToString() == "DeputyAdmin")
+        {
+            <div class="row">
+                @Html.Partial("_BodyHeaderAdmin")
+            </div>
+        }
+        else if (ViewContext.RouteData.Values["controller"].ToString() == "AdminL5" || ViewContext.RouteData.Values["controller"].ToString() == "TransferAdmin" || ViewContext.RouteData.Values["controller"].ToString() == "DeputyAdmin")
+        {
+            <div class="row">
+                @Html.Partial("_BodyHeaderL5")
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @Html.Partial("_BodyHeader")
+            </div>
+        }
+
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <div id="sidebar-container" class="sidebar-expanded col-2 d-none">
+                @Html.Partial("_Sidebar")
+            </div>
+
+            <!-- MAIN -->
+            <div class="container-fluid body">
+                <div id="div-body">
+                    @RenderBody()
+                </div>
+            </div>
+            <!-- Main Col END -->
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-center align-items-center">
+        @Html.Partial("_Footer")
+    </div>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js" integrity="sha512-8qmis31OQi6hIRgvkht0s6mCOittjMa9GMqtK9hes5iEQBQE/Ca6yGE5FsW36vyipGoWQswBj/QBm2JR086Rkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js" integrity="sha256-lSjKY0/srUM9BE3dPm+c4fBo1dky2v27Gdjm2uoZaL0=" crossorigin="anonymous"></script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" integrity="sha512-uto9mlQzrs59VwILcLiRYeLKPPbS/bT71da/OEBYEwcdNUk8jYIy+D176RYoop1Da+f9mvkYrmj5MCLZWEtQuA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>*@
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/fixedcolumns/3.2.2/js/dataTables.fixedColumns.min.js"></script>
+    <script src="~/Content/toastr/toastr.js"></script>
+    <link href="~/Content/toastr/toastr.css" rel="stylesheet" />
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".loader").fadeOut("slow");
+      $(document).on('keydown', '.numeric-only', allowOnlyNumbers);
+
+            var res = @Html.Raw(Json.Encode(ViewBag.ResultMsg));
+            if (res != null)
+            {
+                if (res.IsSuccess)
+                {
+                    toastr.success(res.Msg, "Technical Service Desk");
+                }
+                else if (res.IsWarn)
+                {
+                    toastr.warning(res.Msg, "Technical Service Desk");
+                }
+                else if (res.IsInfo)
+                {
+                    toastr.info(res.Msg, "Technical Service Desk");
+                }
+                else
+                {
+                    toastr.error(res.Msg, "Technical Service Desk");
+                }
+            }
+        });
+
+        function allowOnlyNumbers(e) {
+            // Allow: backspace, delete, tab, escape, enter, and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+                // Allow: Ctrl+A
+                (e.keyCode == 65 && e.ctrlKey == true) ||
+                // Allow: home, end, left, right
+                (e.keyCode >= 35 && e.keyCode <= 39)) {
+                // Let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        }
+    </script>
+</body>
+</html>

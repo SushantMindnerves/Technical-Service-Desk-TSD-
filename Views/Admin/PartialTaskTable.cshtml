@@ -1,0 +1,104 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model IEnumerable<RequestTicketModel>
+@{
+    ViewBag.Title = "Home";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    th {
+        text-align: center;
+    }
+
+    .centertd {
+        text-align: center;
+    }
+
+</style>
+
+<div>
+    <table id="tblMyTask" class="tblApproval display no-footer" cellspacing="0" border="1" style="width: 100%;" role="grid">
+        <thead>
+            <tr class="text-center">
+                <th>Ticket No.</th>
+                <th>Requester</th>
+                <th>Assignee Name</th>
+                <th>WTG Model</th>
+                <th>Call Type</th>
+                <th>Description</th>
+                <th>Open Date</th>
+                <th>Expected Close Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">
+                        @if ((item.Status == (int)EnumCls.RequestStatus.Open || item.Status == (int)EnumCls.RequestStatus.InProgress))
+                        {
+                            if (!string.IsNullOrEmpty(item.Escalation2) && Convert.ToDateTime(item.Escalation2) < DateTime.Now)
+                            {
+                                <label class="bold-text" style="color:red;">@item.TiketId</label>
+                                <span style="color: red; "><i class="fa fa-exclamation-triangle blink"></i></span>
+                            }
+                            else if (!string.IsNullOrEmpty(item.Escalation1) && Convert.ToDateTime(item.Escalation1) < DateTime.Now)
+                            {
+                                <label class="bold-text" style="color:red;">@item.TiketId</label>
+                                <span style="color: red; "><i class="fa fa-exclamation-triangle blink"></i></span>
+                            }
+                            else if (!string.IsNullOrEmpty(item.Reminder2) && Convert.ToDateTime(item.Reminder2) < DateTime.Now)
+                            {
+                                <label class="bold-text" style="color:orange;">@item.TiketId</label>
+                                <span style="color: orange; "> <i class="fa fa-exclamation-circle blink"></i></span>
+                            }
+                            else
+                            {
+                                <label class="bold-text" style=" color: teal;">@item.TiketId</label>
+                            }
+                        }
+                        else
+                        {
+                            <label class="bold-text" style="">@item.TiketId</label>
+                        }
+                    </td>
+
+
+                    <td>@Utility.UppercaseFirstEach(item.RequesterName)</td>
+                    <td>@Utility.UppercaseFirstEach(item.Assignee + "(" + item.AssigneeDomainId + ")")</td>
+                    <td>@(item.WTGModel)</td>
+                    <td>@(item.CallType)</td>
+                    <td>@(item.RequestDiscription)</td>
+                    <td>@(item.CreatedDate)</td>
+                    <td>@(item.ExpCloseDate)</td>
+                    <td>@(item.StatusName)</td>
+
+                    <td class="centertd">
+                        @if (item.IsApproved || item.Status == (int)EnumCls.RequestStatus.Query_To_User || item.Status == (int)EnumCls.RequestStatus.Reject || item.Status == (int)EnumCls.RequestStatus.Resolved || item.Status == (int)EnumCls.RequestStatus.Closed || (item.ApproverLevel <= 5 && _userInfo.DomainID == item.SMEDomainId && item.CallType == EnumCls.CallType.L3))
+                        {
+                            <a href="@Url.Action("CreateForm", "Admin", new { TicketId = item.TiketId, showButtons = false, isUpdateClick = false })" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="View"><i class="fa fa-eye"></i> </a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("CreateForm", "Admin", new { TicketId = item.TiketId, showButtons = false, isUpdateClick = true })" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="Edit"><i class="fa fa-edit"></i> </a>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+    <br />
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+    });
+</script>

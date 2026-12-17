@@ -1,0 +1,411 @@
+﻿@using System.Web.Optimization;
+@using TSD.Models;
+@model PartialTaskListClass
+@{
+    ViewBag.Title = "Create Request";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<div class="mb-5">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="heading"> My Assigned Request </span>
+            </div>
+        </div>
+
+        <div class="card-body table-responsive">
+            <div class="center">
+
+                <div class="row radio_grp">
+
+                    <div id="myTaskAllId" class="radio-inlineMyTask dashboardStatus dashboardStatusActive">
+                        <a class="countStyle center" style="color:#ffffff;">
+                            All
+                        </a>
+                    </div>
+
+                    <div id="myTaskOpenId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Open : @ViewBag.MyTaskCount.OpenCount
+                            </span> 
+                        </a>
+                    </div>
+
+                    <div id="myTaskInProgressId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                In-Progress : @ViewBag.MyTaskCount.InProgressCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myTaskQueryToRequesterId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Query To Requestor : @ViewBag.MyTaskCount.QueryToUserCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myTaskApprovedId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Approved : @ViewBag.MyTaskCount.ApprovedCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myTaskResolvedId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Resolved : @ViewBag.MyTaskCount.ResolvedCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myTaskClosedId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Closed : @ViewBag.MyTaskCount.ClosedCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myTaskRejectedId" class="radio-inlineMyTask dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Rejected :  @ViewBag.MyTaskCount.RejectCount
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
+
+                @*<div class="row radio_grp">
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="" checked> <span class="countStyle"> All </span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="1"><span class="countStyle"> Open (@ViewBag.MyTaskCount.OpenCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="4"><span class="countStyle"> In-Progress(@ViewBag.MyTaskCount.InProgressCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="5"><span class="countStyle"> Query To Requestor(@ViewBag.MyTaskCount.QueryToUserCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="9"><span class="countStyle"> Approved(@ViewBag.MyTaskCount.ApprovedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="2"><span class="countStyle"> Resolved(@ViewBag.MyTaskCount.ResolvedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="3"><span class="countStyle"> Closed(@ViewBag.MyTaskCount.ClosedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_myTask" value="7"><span class="countStyle"> Rejected(@ViewBag.MyTaskCount.RejectCount)</span>
+                        </label>
+                    </div>*@
+
+
+            </div>
+            <br />
+
+            <div id="lstMyTask" style="margin-top:-25px;">
+                @Html.Partial("PartialTaskTable", Model.Mytask)
+            </div>
+
+        </div>
+    </div>
+
+
+    <br />
+
+
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="heading"> My Created Request </span>
+
+            </div>
+        </div>
+        <div class="card-body table-responsive">
+            <div class="center">
+
+                <div class="row radio_grp">
+
+                    <div id="myInstAllId" class="radio-inlineMyInstance dashboardStatus dashboardStatusActive">
+                        <a class="countStyle center" style="color:#ffffff;">
+                            All
+                        </a>
+                    </div>
+
+
+                    <div id="myInstOpenId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Open : @ViewBag.MyInstanceCount.OpenCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myInstInProgressId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                In-Progress :  @ViewBag.MyInstanceCount.InProgressCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myInstQueryToRequestorId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Query To Requestor : @ViewBag.MyInstanceCount.QueryToUserCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myInstApprovedId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Approved : @ViewBag.MyInstanceCount.ApprovedCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myInstResolvedId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Resolved : @ViewBag.MyInstanceCount.ResolvedCount
+                            </span> 
+                        </a>
+                    </div>
+
+                    <div id="myInstClosedId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Closed : @ViewBag.MyInstanceCount.ClosedCount
+                            </span>
+                        </a>
+                    </div>
+
+                    <div id="myInstRejectedId" class="radio-inlineMyInstance dashboardStatus">
+                        <a class="countStyle" style="color:#ffffff;">
+                            <span>
+                                Rejected : @ViewBag.MyInstanceCount.RejectCount
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
+
+
+                @*<div class="row radio_grp">
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="" checked> <span class="countStyle"> All </span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="1"> <span class="countStyle">Open(@ViewBag.MyInstanceCount.OpenCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="4"> <span class="countStyle">In-Progress(@ViewBag.MyInstanceCount.InProgressCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="5"><span class="countStyle"> Query To Requestor(@ViewBag.MyInstanceCount.QueryToUserCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="9"> <span class="countStyle">Approved(@ViewBag.MyInstanceCount.ApprovedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="2"><span class="countStyle"> Resolved(@ViewBag.MyInstanceCount.ResolvedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="3"><span class="countStyle"> Closed(@ViewBag.MyInstanceCount.ClosedCount)</span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="rdo_MyInstance" value="7"><span class="countStyle"> Rejected(@ViewBag.MyInstanceCount.RejectCount)</span>
+                        </label>
+                    </div>*@
+
+            </div>
+            <br />
+
+            <div id="lstMyInstance" style="margin-top:-25px;">
+                @Html.Partial("PartialMyInstanceTable", Model.MyInstance)
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+     var _user = @Html.Raw(Json.Encode(_userInfo));
+    $(document).ready(function () {
+        $("#btn-back").attr("href", '@Url.Action("Index", "Home")');
+
+        if (location.href.includes('?')) {
+            history.pushState({}, null, location.href.split('?')[0]);
+        }
+
+        $("#tblDataTable").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+        $("#tblAssignedTicket").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+
+        $("input[name=rdo_MyInstance]").change(function () {
+            var str = $('input[name=rdo_MyInstance]:checked').val();
+            StatusMyInstancechanged(str);
+        });
+
+        $("input[name=rdo_myTask]").change(function () {
+            var str = $('input[name=rdo_myTask]:checked').val();
+            StatusMyTaskchanged(str);
+        });
+
+        //My Task Clicks
+        $("#myTaskAllId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskAllId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(0);
+        });
+
+        $("#myTaskOpenId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskOpenId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(1);
+        });
+
+        $("#myTaskInProgressId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskInProgressId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(4);
+        });
+
+        $("#myTaskQueryToRequesterId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskQueryToRequesterId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(5);
+        });
+
+        $("#myTaskApprovedId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskApprovedId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(9);
+        });
+
+        $("#myTaskResolvedId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskResolvedId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(2);
+        });
+
+        $("#myTaskClosedId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskClosedId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(3);
+        });
+
+        $("#myTaskRejectedId").click(function () {
+            removeActiveMyTask();
+            $("#myTaskRejectedId").addClass("dashboardStatusActive");
+            StatusMyTaskchanged(7);
+        });
+
+        //My Instance Clicks
+        $("#myInstAllId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstAllId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(0);
+        });
+
+        $("#myInstOpenId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstOpenId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(1);
+        });
+
+        $("#myInstInProgressId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstInProgressId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(4);
+        });
+
+        $("#myInstQueryToRequestorId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstQueryToRequestorId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(5);
+        });
+
+        $("#myInstApprovedId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstApprovedId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(9);
+        });
+
+        $("#myInstResolvedId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstResolvedId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(2);
+        });
+
+        $("#myInstClosedId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstClosedId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(3);
+        });
+
+        $("#myInstRejectedId").click(function () {
+            removeActiveMyInstance();
+            $("#myInstRejectedId").addClass("dashboardStatusActive");
+            StatusMyInstancechanged(7);
+        });
+
+    });
+
+    function removeActiveMyInstance() {
+        $(".radio-inlineMyInstance").removeClass("dashboardStatusActive");
+    }
+
+    function removeActiveMyTask() {
+        $(".radio-inlineMyTask").removeClass("dashboardStatusActive");
+    }
+
+
+    function StatusMyInstancechanged(Status) {
+        var DomainId = _user["DomainID"];
+        $.ajax({
+                json: 'Get',
+                url: "@Url.Action("GetMyInstance", "Home")",
+                datatype: "json",
+                data: { DomainId,Status },
+                async: true,
+                success: function (data) {
+                    $("#lstMyInstance").html(data);
+                }
+        });
+    }
+
+    function StatusMyTaskchanged(Status) {
+      var DomainId = _user["DomainID"];
+      $.ajax({
+              json: 'Get',
+              url: "@Url.Action("GetMyTask", "Home")",
+              datatype: "json",
+              data: { DomainId, Status },
+              async: true,
+              success: function (data) {
+                  $("#lstMyTask").html(data);
+              }
+        });
+    }
+
+
+</script>

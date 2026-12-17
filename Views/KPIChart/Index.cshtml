@@ -1,0 +1,912 @@
+﻿@using System.Web.Optimization;
+@using TSD.Models;
+@{
+    ViewBag.Title = "Index";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+@model KPIDetailsModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TSD Ontime Delivery</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-3d"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 20px;
+            margin: 0 auto;
+            background: #d4d4d43d;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+        }
+
+        #TSDLabel {
+            color: #5e5f62;
+        }
+
+        .ui-dialog {
+            z-index: 1051 !important;
+        }
+
+        .ui-widget-overlay {
+            z-index: 1050 !important;
+        }
+
+        .ui-autocomplete {
+            z-index: 1080 !important;
+        }
+
+        .btn-remove-resource {
+            font-size: 18px;
+            padding: 1px 10px;
+            background: #1a1a1a;
+            margin: 5px 0px;
+            color: #fff;
+            cursor: pointer;
+        }
+        /* Custom box background for left panel */
+        .left-panel-box {
+            background: #d4d4d43d !important;
+            border-radius: 20px;
+            padding: 10px 10px 10px 20px;
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .dashboard {
+            border-radius: 20px;
+            padding: 0px 5px 0px 5px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            color: #333;
+        }
+        /*
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            min-height: 490px;
+            border: 1px solid #000;
+        }*/
+        table {
+            width: 100%;
+            /* border-collapse: collapse; */
+            /* margin-bottom: 30px; */
+            /* border-radius: 20px; */
+            min-height: 511px;
+            border: 0px solid #000;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: left;
+            vertical-align: central;
+            text-align: center;
+            background-color: #AAC7F2;
+        }
+
+        th {
+            color: Black;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+            .styled-table th, .styled-table td {
+                border: 1px solid #000;
+                padding: 10px;
+                text-align: left;
+                vertical-align: top;
+            }
+
+            .styled-table th {
+                background-color: #056BA6;
+                color: Black;
+                font-weight: bold;
+            }
+
+            .styled-table tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+        .form-control {
+            height: calc(1.5em + .75rem + -2px);
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="mb-5">
+
+        <div class="card">
+
+
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="heading"> KPI Dashboard</span>
+                </div>
+            </div>
+
+            <div class="row  h-100 mb-4">
+                @*<div class="col-md-6 mb-4 ">
+                    <div class=" h-100 dashboard">
+                        <div class="form-row align-items-end mb-3">*@
+                @if (_userInfo.DomainID == "33890" || _userInfo.DomainID.ToLower() == "imran.mindnerves" || _userInfo.DomainID.ToLower() == "kiran.mindnerves" || _userInfo.DomainID == "40849" || _userInfo.DomainID == "36570" || _userInfo.DomainID == "syeole")
+                {
+                    <div class="col-md-6 mb-4">
+
+                        <div class="form-row align-items-end mb-3 dashboard">
+
+                            <table id="kpiSummaryTable" style="width:100%; border-collapse:collapse; border: 1px solid #000;">
+                                <thead>
+                                    <!-- KPI Header with Controls -->
+                                    <tr>
+                                        <th colspan="7" class="text-center" style="background-color: #AAC7F2; color: Black; border: 1px solid #000; height: 45px; position: relative;">
+                                            <span style="float: left;">KPI</span>
+                                            <div style="position: absolute; right: 20px; top: 4px; display: flex; gap: 20px;">
+                                                <!-- Financial Year Dropdown -->
+                                                <div>
+                                                    <label for="financialYearSelectDelivery" style="font-weight: 500; margin-right: 5px; ">Financial Year</label>
+                                                    @{
+                                                        var financialYearsForTSDKPI = ViewBag.FinancialYear as List<FinancialYearModel>;
+                                                        var lastFinancialYearForTSDKPI = financialYearsForTSDKPI.Last().FinancialYear;
+                                                    }
+                                                    @Html.DropDownList("financialYearSelectDeliveryTSDKPI",
+                                                                                  new SelectList(financialYearsForTSDKPI, "FinancialYear", "FinancialYear", lastFinancialYearForTSDKPI),
+                                                                                  new { @class = "form-control", onchange = "onFinancialYearChangeForTSDKPI(this.value)", style = "width: 120px; display:inline;height: 36px;" })
+                                                </div>
+                                                <!-- Month Dropdown -->
+                                                <div>
+                                                    <label for="monthSelectForTSDKPI" style="font-weight: 500; margin-right: 5px; ">Month</label>
+                                                    <select id="monthSelectForTSDKPI" class="form-control" disabled onchange="loadKPISummary()" style="width: 140px; height: 36px; display: inline;">
+                                                    </select>
+                                                </div>
+                                                <!-- Download Button -->
+                                                <div>
+                                                    <button class="btn btn-primary" style="padding: 0px 8px; background:white; color:black" id="downloadKPITableImage" title="Download TG TSD KPI Report">
+                                                        <i class="fa fa-file-image-o"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </th>
+                                    </tr>
+                                    <!-- Table Column Headers -->
+                                    <tr>
+                                        <th style="width: 10%; background-color: #5684b1;">Process Focus</th>
+                                        <th style="width: 10%; background-color: #5684b1;">KPI</th>
+                                        <th style="width: 5%; background-color: #5684b1;">Target</th>
+                                        <th style="width: 10%; background-color: #5684b1;">Actual (Month)</th>
+                                        <th style="width: 10%; background-color: #5684b1;">Actual (YTD)</th>
+                                        <th style="width: 50%; background-color: #5684b1;">Comments</th>
+                                        @if (_userInfo.DomainID == "40849")
+                                        {
+                                            <th style="width: 10%; background-color: #5684b1;">Action</th>
+                                        }
+                                        else
+                                        {
+                                            <th style="width: 10%; background-color: #5684b1;display:none">Action</th>
+
+                                        }
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- KPI Rows -->
+                                    <tr data-row="1">
+                                        <td>Quality</td>
+                                        <td>Service Quality</td>
+                                        <td id="serviceQualityTarget"></td>
+                                        <td id="serviceQualityActualMonth"></td>
+                                        <td id="serviceQualityActualYTD"></td>
+                                        <td id="comment1"></td>
+
+                                        @if (_userInfo.DomainID == "40849")
+                                        {
+                                            <td>
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="1">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td style="display: none">
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="1">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+                                    </tr>
+
+
+                                    <tr data-row="2">
+                                        <td>Time</td>
+                                        <td>SLA Adherence</td>
+                                        <td id="sLA_AdherenceTarget"></td>
+                                        <td id="sLA_AdherenceActualMonth"></td>
+                                        <td id="sLA_AdherenceActualYTD"></td>
+                                        <td id="comment2"></td>
+
+
+                                        @if (_userInfo.DomainID == "40849")
+                                        {
+                                            <td>
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="2">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td style="display: none">
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="2">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+
+                                    </tr>
+                                    <!-- Section Divider -->
+                                    <tr>
+                                        <th colspan="7" class="text-center" style="background-color: antiquewhite; color: Black; border: 1px solid #000; height: 36px;">
+
+                                            <span style="float: left;"> System Information</span>
+
+                                        </th>
+                                    </tr>
+                                    <!-- System Info Table Headers -->
+                                    <tr>
+                                        <th style="background-color: #56595b;">Process Focus</th>
+                                        <th style="background-color: #56595b;">KPI</th>
+                                        <th style="background-color: #56595b;">Target</th>
+                                        <th style="background-color: #56595b;">Actual (Month)</th>
+                                        <th style="background-color: #56595b;">Actual (YTD)</th>
+                                        <th style="background-color: #56595b;">Comments</th>
+
+                                        @if (_userInfo.DomainID == "40849")
+                                        {
+                                            <th style="background-color: #56595b;">Action</th>
+
+                                        }
+                                        else
+                                        {
+                                            <th style="background-color: #56595b;display:none">Action</th>
+
+                                        }
+                                    </tr>
+                                    <tr data-row="3">
+                                        <td style="background-color: #9da1a7;">Quality</td>
+                                        <td style="background-color: #9da1a7;">TSD Rejection Rate</td>
+                                        <td style="background-color: #9da1a7;" id="tSDRejectionTarget"></td>
+                                        <td style="background-color: #9da1a7;" id="tSDRejectionActualMonth"></td>
+                                        <td style="background-color: #9da1a7;" id="tSDRejectionActualYTD"></td>
+                                        <td style="background-color: #9da1a7;" id="comment3"></td>
+
+
+                                        @if (_userInfo.DomainID == "40849")
+                                        {
+                                            <td style="background-color: #9da1a7;">
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="3">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td style="background-color: #9da1a7;display:none">
+                                                <button type="button" class="edit-btn btn btn-sm" data-row="3">
+                                                    <i class="fa fa-edit"></i> Edit
+                                                </button>
+                                            </td>
+                                        }
+
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                }
+                <!-- Left panel: Month selector + Dept-wise chart -->
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="YearInput">
+                                @{
+                                    var financialYearsPie = ViewBag.FinancialYear as List<FinancialYearModel>;
+                                    var lastFinancialYearPie = financialYearsPie.Last().FinancialYear;
+                                }
+                                <label for="SelactFinancialYear" class="form-label font-weight-bold">Financial Year</label>
+
+                                @Html.DropDownList(
+                                    "SelactPieFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYearPie),
+                                    new { @class = "form-control", onchange = "LoadSLA_AdherencePieYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadpieGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="AdherenceChartPieFinancialYear">
+                            @Html.Partial("_PartialOpenPieChart", Model.adherenceModelPies)
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="YearInput">
+                                @{
+                                    var financialYears = ViewBag.FinancialYear as List<FinancialYearModel>;
+                                    var lastFinancialYear = financialYears.Last().FinancialYear;
+                                }
+                                <label for="SelactFinancialYear" class="form-label font-weight-bold">Financial Year</label>
+                                @Html.DropDownList(
+                                    "SelactFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadSLA_AdherenceYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="AdherenceChartFinancialYear">
+                            @Html.Partial("_PartialSLA_Adherence", Model.sLA_AdherenceModel)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="CallTypeYearInput">
+                                <label for="SelactCallTypeFinancialYear" class="form-label font-weight-bold">Financial Year</label>
+                                @Html.DropDownList(
+                                    "SelactCallTypeFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadSLA_Adherence_CallTypeYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadSLAAdherenceCallTypeGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="AdherenceCallTypeChartFinancialYear">
+                            @Html.Partial("_PartialSLA_Adherence_CallType", Model.sLA_AdherenceModel_CallType)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="TSDRejectionRateYearInput">
+                                <label for="SelactTSDRejectionRateFinancialYear" class="form-label font-weight-bold">
+                                    Financial Year
+                                </label>
+                                @Html.DropDownList(
+                                    "SelactTSDRejectionRateFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadTSDRejectionRateYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadTSDRejectionRateGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="TSDRejectionRateYChartFinancialYear">
+                            @Html.Partial("_PartialTSDRejectionRate", Model.TSDRejectionRate)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="ServiceQualityTrendYearInput">
+                                <label for="SelactServiceQualityTrendFinancialYear" class="form-label font-weight-bold">
+                                    Financial Year
+                                </label>
+                                @Html.DropDownList(
+                                    "SelactServiceQualityTrendFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadServiceQualityTrendYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadServiceQualityTrendGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="ServiceQualityTrendYChartFinancialYear">
+                            @Html.Partial("_PartialServiceQualityTrend", Model.serviceQualityTrendModel)
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="DepartmentWiseChartYearInput">
+                                <label for="SelactDepartmentWiseChartFinancialYear" class="form-label font-weight-bold">
+                                    Financial Year
+                                </label>
+                                @Html.DropDownList(
+                                    "SelactDepartmentWiseChartFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadDepartmentWiseChartYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadDepartmentWiseChartGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="DepartmentWiseChartYChartFinancialYear">
+                            @Html.Partial("_PartialDepartmentWiseChart", Model.departmentWises)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="WTGModelWiseChartYearInput">
+                                <label for="SelactWTGModelWiseChartFinancialYear" class="form-label font-weight-bold">
+                                    Financial Year
+                                </label>
+                                @Html.DropDownList(
+                                    "SelactWTGModelWiseChartFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadWTGModelWiseChartYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadWTGModelWiseChartGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="WTGModelWiseChartYChartFinancialYear">
+                            @Html.Partial("_PartialWTGModelWiseChart", Model.wTGModelWises)
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 h-100 mb-4">
+                    <div class="left-panel-box p-3 shadow-sm bg-white h-100 rounded">
+                        <div class="form-row align-items-end mb-3">
+                            <div class="form-group col mb-0" id="CallsTypeWiseChartYearInput">
+                                <label for="SelactCallsTypeWiseChartFinancialYear" class="form-label font-weight-bold">
+                                    Financial Year
+                                </label>
+                                @Html.DropDownList(
+                                    "SelactCallsTypeWiseChartFinancialYear",
+                                    new SelectList(ViewBag.FinancialYear, "FinancialYear", "FinancialYear", lastFinancialYear),
+                                    new { @class = "form-control", onchange = "LoadCallsTypeWiseChartYearWiseChartData()" }
+                                )
+                            </div>
+                            <div class="col-auto d-flex justify-content-end align-items-end">
+                                <button class="btn btn-primary mt-4" style="padding: 5px 15px; background: #08aacf;" onclick="downloadCallsTypeWiseChartGraph()" title="Download Chart">
+                                    <i class="fa fa-download me-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="CallsTypeWiseChartYChartFinancialYear">
+                            @Html.Partial("_PartialCallsType", Model.callsTypeWises)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var selectedYear = $("#financialYearSelectDeliveryTSDKPI").val();
+            var _userInfo = @Html.Raw(Json.Encode(_userInfo));
+            onFinancialYearChangeForTSDKPI(selectedYear);
+            var now = new Date();
+
+            var monthKey = now.getFullYear().toString() + ("0" + (now.getMonth() + 1)).slice(-2);
+              if (_userInfo.DomainID == "33890" || _userInfo.DomainID == "imran.mindnerves" || _userInfo.DomainID == "kiran.mindnerves" || _userInfo.DomainID == "40849" || _userInfo.DomainID == "36570" || _userInfo.DomainID == "syeole")
+                {
+                  loadKPISummary(selectedYear, monthKey);
+                }
+
+            // Edit/Save Event
+            $('.edit-btn').on('click', function () {
+
+                var row = $(this).data('row');
+                // You can get monthKey from a hidden input or dropdown; here it's hardcoded for demo
+                var financialYear = document.getElementById("financialYearSelectDeliveryTSDKPI").value;
+                var monthKey = document.getElementById("monthSelectForTSDKPI").value;
+                handleEditSaveComment(row, monthKey);
+
+            });
+
+            $('#downloadKPITableImage').on('click', function () {
+                // Get the left-panel-box-dashboard div element
+                var dashboardDiv = document.querySelector('.dashboard');
+                // Use html2canvas to capture the div as image
+                html2canvas(dashboardDiv, {
+                    backgroundColor: null, // preserves background
+                    scale: 2 // higher resolution
+                }).then(function (canvas) {
+                    // Create a link and trigger download
+                    var link = document.createElement('a');
+                    link.download = 'KPI_Dashboard.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            });
+
+        });
+
+
+        function onFinancialYearChangeForTSDKPI(selectedYear) {
+
+            if (!selectedYear) {
+                $('#monthSelectForTSDKPI').prop('disabled', true).html('<option value="">Select Month</option>');
+                return;
+            }
+
+            $('#monthSelectForTSDKPI').prop('disabled', false);
+
+            $.ajax({
+                url: '@Url.Action("GetMonthsForFinancialYearForSummery", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedYear },
+                success: function (months) {
+                    var options = '<option value="">Select Month</option>';
+                    months.forEach(function (month) {
+                        options += `<option value="${month.Value}">${month.Text}</option>`;
+                    });
+
+                    $('#monthSelectForTSDKPI').html(options);
+
+                    if (months.length > 0) {
+                        // Get current month in yyyyMM format
+                        var now = new Date();
+                        var currentMonth = now.getFullYear().toString() + ("0" + (now.getMonth() + 1)).slice(-2);
+
+                        // Check if currentMonth is present in the months list
+                        var found = months.find(function (month) { return month.Value === currentMonth; });
+
+                        if (found) {
+                            $('#monthSelectForTSDKPI').val(currentMonth);
+                        } else {
+                            $('#monthSelectForTSDKPI').val(months[0].Value); // fallback to first
+                        }
+
+                    }
+                },
+                error: function () {
+                    alert('Failed to load months.');
+                }
+            });
+        }
+
+
+        function LoadSLA_AdherenceYearWiseChartData() {
+            var selectedyear = $('#SelactFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetSLA_AdherenceYearWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#AdherenceChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadSLA_Adherence_CallTypeYearWiseChartData() {
+            var selectedyear = $('#SelactCallTypeFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetSLA_Adherence_CallTypeYearWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#AdherenceCallTypeChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadSLA_AdherencePieYearWiseChartData() {
+           
+            var selectedyear = $('#SelactPieFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetSLA_AdherencePieYearWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#AdherenceChartPieFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadTSDRejectionRateYearWiseChartData() {
+            var selectedyear = $('#SelactTSDRejectionRateFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetTSDRejectionRateYearWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#TSDRejectionRateYChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadServiceQualityTrendYearWiseChartData() {
+            var selectedyear = $('#SelactServiceQualityTrendFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetServiceQualityTrendYearWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#ServiceQualityTrendYChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadDepartmentWiseChartYearWiseChartData() {
+            var selectedyear = $('#SelactDepartmentWiseChartFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetDepartmentWiseGraphData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#DepartmentWiseChartYChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadWTGModelWiseChartYearWiseChartData() {
+            var selectedyear = $('#SelactWTGModelWiseChartFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetWTGModelWiseGraphData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#WTGModelWiseChartYChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        function LoadCallsTypeWiseChartYearWiseChartData() {
+            var selectedyear = $('#SelactCallsTypeWiseChartFinancialYear').val();
+            $.ajax({
+                url: '@Url.Action("GetCallsTypeWiseChartData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: selectedyear },
+                success: function (partialViewHtml) {
+                    $("#CallsTypeWiseChartYChartFinancialYear").html(partialViewHtml);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error loading chart data:', error);
+                }
+            });
+        }
+
+        // Generic Chart.js download helper
+        // Generic function to download a chart as PNG with white background
+        function downloadChart(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) {
+                alert("Chart not found!");
+                return;
+            }
+
+            // Create a new canvas with white background
+            const whiteCanvas = document.createElement('canvas');
+            whiteCanvas.width = canvas.width;
+            whiteCanvas.height = canvas.height;
+
+            const ctx = whiteCanvas.getContext('2d');
+            ctx.fillStyle = '#F6F2E8';
+            ctx.fillRect(0, 0, whiteCanvas.width, whiteCanvas.height);
+
+            // Draw the original chart on top
+            ctx.drawImage(canvas, 0, 0);
+
+            // Trigger download
+            const link = document.createElement('a');
+            link.href = whiteCanvas.toDataURL('image/png');
+            link.download = filename + '.png';
+            link.click();
+        }
+
+        // SLA Adherence
+        function downloadGraph() {
+            downloadChart('slaAdherenceChart', 'slaAdherenceChart');
+        }
+
+        function downloadSLAAdherenceCallTypeGraph() {
+            downloadChart('slaAdherenceCallTypeChart', 'slaAdherenceCallTypeChart');
+        }
+
+        function downloadpieGraph() {
+            downloadChart('slaAdherencePieChart', 'slaAdherencePieChart');
+        }
+
+        // TSD Rejection Rate
+        function downloadTSDRejectionRateGraph() {
+            downloadChart('tsdRejectionRateChart', 'tsdRejectionRateChart');
+        }
+
+        // Service Quality Trend
+        function downloadServiceQualityTrendGraph() {
+            downloadChart('serviceQualityTrendChart', 'serviceQualityTrendChart');
+        }
+
+        function downloadDepartmentWiseChartGraph() {
+            downloadChart('DepartmentWiseChartChart', 'DepartmentWiseChartChart');
+        }
+
+        function downloadWTGModelWiseChartGraph() {
+            downloadChart('WTGModelWiseChartChart', 'WTGModelWiseChartChart');
+        }
+        function downloadCallsTypeWiseChartGraph() {
+            downloadChart('CallsTypeWiseChart', 'RequestTypeWiseChartChart');
+        }
+
+        function loadKPISummary(financialYear, monthKey) {
+            
+            var financialYear = document.getElementById("financialYearSelectDeliveryTSDKPI").value;
+            var monthKey = document.getElementById("monthSelectForTSDKPI").value;
+
+
+
+            $.ajax({
+                url: '@Url.Action("GetSummaryKPIData", "KPIChart")',
+                type: 'GET',
+                data: { financialYear: financialYear, monthKey: monthKey },
+                success: function (data) {
+
+                    // Bind KPI values
+                    $('#sLA_AdherenceTarget').text(data.sLA_AdherenceTarget + '%');
+                    $('#sLA_AdherenceActualMonth').text(data.sLA_AdherenceActualMonth + '%');
+                    $('#sLA_AdherenceActualYTD').text(data.sLA_AdherenceActualYTD + '%');
+
+                    $('#serviceQualityTarget').text(data.serviceQualityTarget + ' %');
+                    $('#serviceQualityActualMonth').text(data.serviceQualityActualMonth + ' %');
+                    $('#serviceQualityActualYTD').text(data.serviceQualityActualYTD + ' %');
+
+                    $('#tSDRejectionTarget').text(data.tSDRejectionTarget + ' %');
+                    $('#tSDRejectionActualMonth').text(data.tSDRejectionActualMonth + ' %');
+                    $('#tSDRejectionActualYTD').text(data.tSDRejectionActualYTD + ' %');
+
+                    $('#comment1').text(data.serviceQualityComment);
+                    $('#comment2').text(data.sLA_AdherenceComment);
+                    $('#comment3').text(data.tSDRejectionComment);
+
+
+
+                }
+            });
+        }
+        function handleEditSaveComment(row, monthKey) {
+            var $btn = $('.edit-btn[data-row="' + row + '"]');
+            var $td = $('#comment' + row);
+
+            // If currently editing, the td will contain a textarea
+            var isEditing = $btn.text().trim() === 'Edit';
+
+            if (isEditing) {
+                // Get current td text
+                var currentText = $td.text();
+
+                // Replace td content with textarea
+                $td.html('<textarea id="commentTextarea' + row + '" rows="2" style="width:100%;">' + currentText + '</textarea>');
+                $('#commentTextarea' + row).focus();
+                $btn.html('<i class="fa fa-save"></i> Save');
+            } else {
+                // Get textarea value
+                var commentVal = $('#commentTextarea' + row).val();
+                $btn.prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("SaveComment", "KPIChart")',
+                    type: 'POST',
+                    data: JSON.stringify({ row: row, comment: commentVal, monthKey: monthKey }),
+                    contentType: 'application/json',
+                    success: function () {
+                        // Replace textarea with plain text
+                        $td.text(commentVal);
+                        $btn.html('<i class="fa fa-edit"></i> Edit');
+                        $btn.prop('disabled', false);
+                        toastr.success('Comment saved successfully.');
+                    },
+                    error: function () {
+                        $btn.prop('disabled', false);
+                        toastr.warning('Comment Not saved successfully.');
+                    }
+                });
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
+
+
+
+

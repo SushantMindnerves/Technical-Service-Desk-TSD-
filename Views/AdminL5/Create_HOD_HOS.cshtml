@@ -1,0 +1,293 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util
+@using TSD.Models;
+@model HOD_HOSMaster
+@{
+    ViewBag.Title = "Create HOD_HOS";
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+
+<div>
+
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">L1 Node Master Details</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("POSTHOD_HOS", "AdminL5", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "formL1" }))
+            {
+                <div class="row">
+
+                    @Html.HiddenFor(m => m.id)
+
+                    @if (Model.id <= 0)
+                    {
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <i class="fa fa-search "></i> @Html.Label(" Search SME Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                                @Html.TextBoxFor(m => m.SMENameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" SME Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SMEName, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" SME DomainId: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SMEDomainId, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    @if (Model.id > 0)
+                    {
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <i class="fa fa-building "></i> @Html.Label("Department: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                                @Html.TextBoxFor(m => m.Department, new { @class = "form-control", @readonly = "readonly" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <i class="fa fa-podcast "></i> @Html.Label("Department: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                                @Html.TextBoxFor(m => m.Department, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-search "></i> @Html.Label(" Search HOD Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HODNameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" HOD Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HODName, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" HOD DomainId: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HODDomainId, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-search "></i> @Html.Label(" Search HOS Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HOSNameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" HOS Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HOSName, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o"></i> @Html.Label(" HOS DomainId: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.HOSDomainId, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <br />
+
+                <div style="margin-bottom:35px;">
+                    <div style="display: flex; bottom: 10px; right: 35px; position: absolute">
+                        <span>
+                            <button id="btnSubmit" style="width: 110px;" name="submit" value="submit" class="btn btn-right btn-block btn-success"><i class="fa fa-paper-plane"></i> Submit</button>
+                        </span>
+                        @if (Model.id > 0)
+                        {
+                            <span style="margin-left:15px !important;">
+                                <a href="@Url.Action("DeleteHOD_HOS", "AdminL5", new { id = Model.id })" id="btnDelete" style="width: 110px;" name="Delete" value="Delete" class="delete btn btn-right btn-block btn-danger"><i class="fa fa-paper-plane"></i> Delete</a>
+                            </span>
+                        }
+
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+       $("#btn-back").attr("href", '@Url.Action("HOD_HOS_Index", "AdminL5")');
+
+
+        $('.delete').click(function () {
+            return confirm('Are you sure want to delete?');
+        });
+
+        $("#SMENameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#SMEName").val(ui.item.label); // Hidden field setting value
+                $("#SMEDomainId").val(ui.item.value);// Hidden field setting value
+                return false;
+            },
+        });
+
+        $("#HODNameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#HODName").val(ui.item.label); // Hidden field setting value
+                $("#HODDomainId").val(ui.item.value);// Hidden field setting value
+                return false;
+            },
+        });
+            
+        $("#HOSNameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#HOSName").val(ui.item.label); // Hidden field setting value
+                $("#HOSDomainId").val(ui.item.value);// Hidden field setting value
+                return false;
+            },
+        });
+
+    });
+
+
+    $("#formL1").submit(function (e) {
+        
+        var _id = $("#id").val();
+        if (parseInt(_id) <= 0) {
+            var _Department = $("#Department").val();
+            if (!_Department) {
+                toastr.warning("Please enter Department", "Warning");
+                return false;
+            }
+        }
+
+        var _HOSName = $("#HOSName").val();
+        if (!_HOSName) {
+            toastr.warning("Please enter HOS Name", "Warning");
+            return false;
+        }
+
+        var _HOSDomainId = $("#HOSDomainId").val();
+        if (!_HOSDomainId) {
+            toastr.warning("Please enter HOS DomainId", "Warning");
+            return false;
+        }
+
+        $(".loader").fadeIn();
+
+    });
+
+
+</script>

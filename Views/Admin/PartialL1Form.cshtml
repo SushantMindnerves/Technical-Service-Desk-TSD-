@@ -1,0 +1,299 @@
+﻿@using System.Web.Optimization;
+@using TSD.Util;
+@using TSD.Models;
+@model AssigneeMaster
+@{
+    UserInfo _userInfo = (UserInfo)HttpContext.Current.Session["__userDetails"];
+}
+<div>
+
+    <div class="card" id="formCard">
+        <div class="card-header">
+            <div class="container-fluid px-3">
+                <div class="d-flex justify-content-between">
+                    <span class="heading">L1 Node Master Details</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("SubmitCallL1Master", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "formL1" }))
+            {
+                <div class="row">
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-rocket"></i>  @Html.Label("  Request Type: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.RequestType, new { @class = "form-control" })
+                            @Html.HiddenFor(m => m.CallType)
+                            @Html.HiddenFor(m => m.AssigneeId)
+                            @Html.HiddenFor(m => m.SLADaysSME1)
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group" id="categoryDiv">
+                            <i class="fa fa-group"></i> @Html.Label(" Category:  ")
+                            @Html.TextBoxFor(m => m.Category, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa  fa-cog"></i> @Html.Label(" Assembly: ")
+                            @Html.TextBoxFor(m => m.AssemblyMain, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa  fa-cogs"></i> @Html.Label(" Sub Assembly:  ")
+                            @Html.TextBoxFor(m => m.SubAssembly, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-server "></i> @Html.Label(" WTG Model: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.WTGModel, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-building "></i> @Html.Label(" Department: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Department, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-search "></i> @Html.Label(" Search SME Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SMENameSearch, new { @class = "form-control", autocomplete = "off", placeholder = "Search by Name or Email or Domain Id" })
+                        </div>
+                    </div>
+                    
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o "></i> @Html.Label(" SME Name: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SMEName, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-user-circle-o "></i> @Html.Label(" SME DomainId: ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.SMEDomainId, new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                    </div>
+                    
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-clock-o "></i> @Html.Label(" SLA Timeline (Days): ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.ProposedSLA, new { @class = "form-control", @type = "number" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-clock-o "></i> @Html.Label(" Reminder1 (Days) : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Reminder1, new { @class = "form-control", @type = "number" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-clock-o "></i> @Html.Label(" Reminder2 (Days) : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Reminder2, new { @class = "form-control",@type = "number" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-clock-o "></i> @Html.Label(" Escalation1 (Days) : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Escalation1, new { @class = "form-control", @type = "number" })
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <i class="fa fa-clock-o "></i> @Html.Label(" Escalation2 (Days) : ")<label class="MandatoryAsterick">&nbsp;*</label>
+                            @Html.TextBoxFor(m => m.Escalation2, new { @class = "form-control", @type = "number" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <br />
+
+                <div style="margin-bottom:35px;">
+                    <div style="display: flex; bottom: 10px; right: 35px; position: absolute">
+                        <span>
+                            <button id="btnSubmit" style="width: 110px;" name="submit" value="submit" class="btn btn-right btn-block btn-success"><i class="fa fa-paper-plane"></i> Submit</button>
+                        </span>
+
+                        @if (Model.AssigneeId > 0)
+                        {
+                            <span style="margin-left:15px !important;">
+                                <a href="@Url.Action("deleteMasterNode", "Admin", new { AssigneeId = Model.AssigneeId })" id="btnDelete" style="width: 110px;" name="Delete" value="Delete" class="delete btn btn-right btn-block btn-danger"><i class="fa fa-paper-plane"></i> Delete</a>
+                            </span>
+                        }
+
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+
+
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#tblMyTask").dataTable({
+            "aaSorting": [[0, 'desc']]
+        });
+
+        $('.delete').click(function () {
+            return confirm('Are you sure want to delete?');
+        });
+
+
+         $("#SMENameSearch").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+                
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails", "Admin")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName:request.term.toLowerCase().replace(/(^\w{1})|(\s{1}\w{1})/g, match => match.toUpperCase())
+                    },
+                    success: function (data) {
+                        if(data){
+                            if(data.IsSuccess){
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+            },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+            select: function (event, ui) {
+                $(this).val(ui.item.label + " ("+ui.item.value+")");
+                $("#SMEName").val(ui.item.label); // Hidden field setting value
+                $("#SMEDomainId").val(ui.item.value); // Hidden field setting value
+                /*$("#DeputyMail").val(ui.item.email); // Hidden field setting value*/
+                return false;
+            },
+        });
+
+    });
+
+
+    $("#formL1").submit(function (e) {       
+        var _requestType = $("#RequestType").val();
+        if (!_requestType) {
+            toastr.warning("Please enter RequestType", "Warning");
+            return false;
+        }
+
+        var _category = $("#Category").val();
+        if (_category == null) {
+            toastr.warning("Please enter Category", "Warning");
+            return false;
+        }
+
+        var _assembly = $("#AssemblyMain").val();
+        if (_assembly == null) {
+            toastr.warning("Please enter Assembly", "Warning");
+            return false;
+        }
+
+        var _sub_assembly = $("#SubAssembly").val();
+        if (_sub_assembly == null) {
+            toastr.warning("Please enter SubAssembly", "Warning");
+            return false;
+        }
+
+        var _WTGmodel = $("#WTGModel").val();
+        if (!_WTGmodel) {
+            toastr.warning("Please enter WTGModel", "Warning");
+            return false;
+        }
+
+        var _Department = $("#Department").val();
+        if (!_Department) {
+            toastr.warning("Please enter Department", "Warning");
+            return false;
+        }
+
+        var _SMEName = $("#SMEName").val();
+        if (!_SMEName) {
+            toastr.warning("Please enter SME Name", "Warning");
+            return false;
+        }
+
+        var _SMEDomainId = $("#SMEDomainId").val();
+        if (!_SMEDomainId) {
+            toastr.warning("Please enter SME DomainId", "Warning");
+            return false;
+        }
+
+        
+
+        var _SLADaysSME1 = $("#ProposedSLA").val();
+        if (!_SLADaysSME1 || parseInt(_SLADaysSME1) <= 0) {
+            toastr.warning("SLA Days should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _ProposedSLA = $("#ProposedSLA").val();
+        if (!_ProposedSLA || parseInt(_ProposedSLA) <=0) {
+            toastr.warning(" ProposedSLA should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _Reminder1 = $("#Reminder1").val();
+        if (!_Reminder1 || parseInt(_Reminder1) <=0) {
+            toastr.warning("Reminder1 should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _Reminder2 = $("#Reminder2").val();
+        if (!_Reminder2 || parseInt(_Reminder2) <=0) {
+            toastr.warning("Reminder2 should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _Escalation1 = $("#Escalation1").val();
+        if (!_Escalation1 || parseInt(_Escalation1) <=0) {
+            toastr.warning("Escalation1 should be greater than 0", "Warning");
+            return false;
+        }
+
+        var _Escalation2 = $("#Escalation2").val();
+        if (!_Escalation2 && parseInt(_Escalation2) <=0) {
+            toastr.warning("Escalation2 should be greater than 0", "Warning");
+            return false;
+        }
+
+        $(".loader").fadeIn();
+
+    });
+
+
+</script>

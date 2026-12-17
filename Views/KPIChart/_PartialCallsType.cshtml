@@ -1,0 +1,157 @@
+﻿@using System.Web.Optimization;
+@using TSD.Models;
+@{
+    ViewBag.Title = "_PartialCallsType";
+}
+
+@model List<TSD.Models.CallsTypeWiseModel>
+
+<style>
+    .chart-wrapper {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    #CallsTypeWiseChart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+
+<div class="chart-wrapper">
+    <canvas id="CallsTypeWiseChart"></canvas>
+</div>
+
+<script type="text/javascript">
+    // Chart.js variables from model
+    (function () {
+        const CallsTypeWiseMonth = @Html.Raw(Json.Encode(Model.Select(m => m.Month)));
+        const L1Count = @Html.Raw(Json.Encode(Model.Select(m => m.L1Count)));
+        const L2Count = @Html.Raw(Json.Encode(Model.Select(m => m.L2Count)));
+        const L3Count = @Html.Raw(Json.Encode(Model.Select(m => m.L3Count)));
+        const L4Count = @Html.Raw(Json.Encode(Model.Select(m => m.L4Count)));
+        const L5Count = @Html.Raw(Json.Encode(Model.Select(m => m.L5Count)));
+
+        // Chart.js stacked bar datasets
+        const CallTypewisechartData = {
+            labels: CallsTypeWiseMonth,
+            datasets: [
+                {
+                    label: 'L1-Information/Document/Data',
+                    data: L1Count,
+                    backgroundColor: '#2F9E4F', // Light Green
+                    stack: 'Stack 0'
+                },
+                {
+                    label: 'L2-IICAR/EIICAR Doc modification',
+                    data: L2Count,
+                    backgroundColor: '#FFB187', // Light orange
+                    stack: 'Stack 0'
+                },
+                {
+                    label: 'L3- Tower Process Document Amendment',
+                    data: L3Count,
+                    backgroundColor: '#FFD700', // Yellow
+                    stack: 'Stack 0'
+                },
+                {
+                    label: 'L4-SAP Code Request related',
+                    data: L4Count,
+                    backgroundColor: '#4da5ee', // Blue
+                    stack: 'Stack 0'
+                },
+                {
+                    label: 'L5-Wind & Site assessment',
+                    data: L5Count,
+                    backgroundColor: '#C271F5', // Purple
+                    stack: 'Stack 0'
+                }
+            ]
+        };
+
+        function getStepSize(max, divisions = 5) {
+            const rawStep = Math.ceil(max / divisions);
+            if (rawStep <= 50) return 50;
+            if (rawStep <= 100) return 100;
+            return Math.ceil(rawStep / 100) * 100;
+        }
+
+        // Calculate max total for dynamic step size (include L5Count!)
+        const callTypemaxTotal = Math.max(...L1Count, ...L2Count, ...L3Count, ...L4Count, ...L5Count);
+        const callTypedynamicStepSize = getStepSize(callTypemaxTotal);
+
+        const callTypechartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                title: {
+                    display: true,
+                    text: 'Request Type (YTD)',
+                    font: {
+                        size: 18,
+                        weight: 'bold'
+                    },
+                    padding: {
+                        top: 10,
+                        bottom: 20
+                    }
+                },
+                datalabels: {
+                    display: true,
+                    font: {
+                        weight: 'bold'
+                    },
+                    color: '#000',
+                    formatter: function (value, context) {
+                        return value > 0 ? value : '';
+                    },
+                    clip: false
+                }
+            },
+            layout: {
+                padding: {
+                    top: 20,
+                    left: 20,
+                    right: 20,
+                    bottom: 20
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'No of Request '
+                    },
+                    ticks: {
+                        stepSize: callTypedynamicStepSize,
+                        precision: 0
+                    },
+                    stacked: true
+                },
+                x: {
+                    stacked: true
+                }
+            }
+        };
+
+        // Render the chart
+        new Chart(
+            document.getElementById('CallsTypeWiseChart').getContext('2d'),
+            {
+                type: 'bar',
+                data: CallTypewisechartData,
+                options: callTypechartOptions,
+                plugins: typeof ChartDataLabels !== 'undefined' ? [ChartDataLabels] : []
+            }
+        );
+
+    })();
+</script>
